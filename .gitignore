@@ -40,3 +40,5 @@
 !/Runtime/Preview.cs.meta
 !/Adapters/scenarios.py
 !/Checks/test_scenarios.py
+!/Runtime/Footprint.cs
+!/Runtime/Footprint.cs.meta

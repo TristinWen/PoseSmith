@@ -229,3 +229,12 @@ Only run trusted local scripts. The host supplies input and fixed clocks.
 Verified movement, turns, stairs, pursuit, combo and dodge scenarios across
 five scripts. UTF-8 decoding fixed a Windows error masking CLI failures.
 No player build or simulated OS input.
+
+### PS11 | Footprint clearance
+
+Footprint.Extent projects heel, tip and half width onto a local axis.
+PlaneLift measures the signed vertical ankle correction for an upward
+plane. Rise anticipates the next riser within a bounded margin. Tested
+a synthetic slope, backward heel projection and step sweeps at three
+rates. Host queries and support selection stay outside the solver.
+Rectangular bounds can overestimate clearance on pointed shoes.
