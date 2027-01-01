@@ -191,3 +191,14 @@ The host uses its existing two-bone solver. Four matched views cover one
 second at normal and one-third speed. Toe/heel reference drift was below
 1 mm in sampled straight support windows. Turning, stops, sustained sprint,
 different shoes and input transitions require separate checks.
+
+### PS02 | Heavy pursuit check
+
+A second host rig raised both feet while also lifting the body at full
+stride. Over 0.10–0.55 s at 60 Hz the range of torso height fell from
+268 to 69 mm and the maximum simultaneous ankle gap above the rest
+reference fell from 155 to 20 mm. The host reduced lift, delayed the free
+arm swing and biased compression toward loading. Three-second paired
+runs at 30/60/120 Hz matched actor positions, clock, hit counters and
+windup. This checks pursuit only. Inspect ground-relative foot travel,
+attack transitions and heavy recovery next. No host assets are included.
