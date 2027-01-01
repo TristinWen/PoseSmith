@@ -384,3 +384,6 @@ Search nine signed offsets in author space. Host vetoes collisions and timing fa
 
 ### PS44 | review synchronized continuous samples from four angles
 Check sample and view order. The host owns scene reset and render target. Camera rendering needs Unity and visual inspection. Verified by the cumulative StrikePlan check against Unity 6.7 math on Mono.
+
+### PS45 | audit full strike sequences and report failing frames
+Run each declared cut at 30/60/120 Hz. Feed per-frame rig and collision results via valid. Review flags manually for hit stop. Coverage depends on the host catalogue. Verified by the cumulative StrikePlan check against Unity 6.7 math on Mono.

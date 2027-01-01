@@ -40,6 +40,17 @@ class StrikeTests
         StrikePlan.Sequence(31,30,(i,t)=>{Check(samples++==i && Math.Abs(t-i/30f)<1e-6f);},
             (i,v)=>Check(samples==i+1 && views++==4*i+v));
         Check(views==124);
+        foreach(int hz in new[]{30,60,120}){
+            var tips=new Vector3[hz+1];
+            for(int i=0;i<=hz;i++) tips[i]=Path((float)i/hz)-x;
+            int hit=hz*2/5;
+            StrikePlan.Issue Audit()=>StrikePlan.Audit(tips,hz,hit,across,1,.5f,6,i=>true);
+            Check(Audit()==StrikePlan.Issue.None);
+            tips[hit+1]=tips[hit]-z;
+            Check(Audit().HasFlag(StrikePlan.Issue.Follow) && Audit().HasFlag(StrikePlan.Issue.Speed));
+            tips[0]=new Vector3(float.NaN,0,0);
+            Check(Audit().HasFlag(StrikePlan.Issue.Invalid));
+        }
         Console.WriteLine("Passed");
     }
 }

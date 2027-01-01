@@ -146,5 +146,35 @@ namespace PoseSmith
                 RenderTexture.active=active;
             }
         }
+
+        [Flags]
+        public enum Issue { None=0, Invalid=1, Load=2, Direction=4, Speed=8, Follow=16, Constraint=32 }
+
+        // Uniform samples in a common actor frame. Contact is the actual hit index.
+        public static Issue Audit(Vector3[] tips,int hz,int contact,Cut cut,int side,float rear,
+            float maxSpeed,Func<int,bool> valid,Action<int,Issue> report=null)
+        {
+            if(tips==null || hz<=0 || contact<1 || contact>=tips.Length-1 ||
+                !(rear>=0 && maxSpeed>0 && float.IsFinite(rear+maxSpeed)))
+                throw new ArgumentOutOfRangeException();
+            var direction=Direction(cut,side);
+            Issue result=Issue.None;
+            float depth=float.NegativeInfinity;
+            for(int i=0;i<tips.Length;i++){
+                Issue issue=Issue.None;
+                if(!float.IsFinite(tips[i].sqrMagnitude)) issue|=Issue.Invalid;
+                if(i<contact) depth=Max(depth,-tips[i].x);
+                if(i>0 && (tips[i]-tips[i-1]).magnitude*hz>maxSpeed) issue|=Issue.Speed;
+                if(i==contact){
+                    if(depth<rear) issue|=Issue.Load;
+                    if(!Aligned(cut,side,tips[i-1],tips[i+1])) issue|=Issue.Direction;
+                    if(!(Vector3.Dot(tips[i+1]-tips[i],direction)>0)) issue|=Issue.Follow;
+                }
+                if(!valid(i)) issue|=Issue.Constraint;
+                if(issue!=Issue.None) report?.Invoke(i,issue);
+                result|=issue;
+            }
+            return result;
+        }
     }
 }
