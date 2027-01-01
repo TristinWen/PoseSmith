@@ -49,3 +49,43 @@ def compare(first, second, fps, *, edited=False):
         raise ValueError("incomplete sequence")
     intervals.extend((j, start, i+1) for j, start in enumerate(starts) if start is not None)
     return steps, intervals
+
+
+def metrics(rows, fps, start, stop):
+    """Measure [start, stop) seconds. Use full take history for boundary differences."""
+    from math import dist
+
+    data = list(rows)
+    compare(data, data, fps)
+    peaks = {}
+    anchors = [None, None]
+    previous_velocity = None
+    for i, row in enumerate(data):
+        active = start <= row[1] < stop
+
+        def record(key, value):
+            if active and (key not in peaks or value > peaks[key][0]):
+                peaks[key] = value, i
+
+        for j in range(2):
+            sole = row[14+3*j:17+3*j]
+            if not row[4] & (1 << j):
+                anchors[j] = None
+            elif anchors[j] is None:
+                anchors[j] = sole
+            else:
+                record(f"sole{j}_m", dist(anchors[j], sole))
+        if i:
+            prev = data[i-1]
+            record("root_mps", fps*dist(row[5:8], prev[5:8]))
+            velocity = tuple(fps*(row[k]-prev[k]) for k in range(8, 11))
+            if previous_velocity is not None and start <= prev[1] < stop:
+                value = fps*dist(velocity, previous_velocity)
+                key = "pelvis_mps2"
+                if key not in peaks or value > peaks[key][0]:
+                    peaks[key] = value, i-1
+            previous_velocity = velocity
+            wrist = tuple(row[k]-row[k-6] for k in range(11, 14))
+            last = tuple(prev[k]-prev[k-6] for k in range(11, 14))
+            record("wrist_relative_mps", fps*dist(wrist, last))
+    return peaks

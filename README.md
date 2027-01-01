@@ -90,3 +90,9 @@ minimum reachable height ceiling from both legs, simulation dt and a smoothing
 time in seconds (try 0.055). Reset to default on teleports. Recompute hip sockets
 and solve the legs against unchanged foot targets. The ceiling takes precedence
 over smoothing. Measure final sole points independently of target positions.
+
+Call sequence.metrics(rows, fps, start, stop) on a full take to locate peak
+values and ticks in a half-open time window. Velocity uses backward differences,
+pelvis acceleration uses centered differences, and wrist speed subtracts root
+translation only. A missing foot metric means no sustained support was measured
+in the window. Compare equal windows, including the approach to contact.

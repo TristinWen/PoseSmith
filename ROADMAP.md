@@ -60,3 +60,16 @@ Root motion and recorded step ticks were preserved. At 5.3 m/s and 60 Hz the
 peak worsened from 129.99 to 130.44. Slow-motion frames show close boot passes.
 Do not enable by default. Check swing clearance, toe rotation, resume impacts
 and curved paths next. No new dependencies or game assets.
+
+### PS01 handoff and measurement follow-up
+
+The first direct-cut baseline overstated the benefit. Repeated the 18 pairs
+with an approximation of the existing 77 ms handoff. Applying Transition to
+the wrist and torso for 100 ms and easing the other wrist for 120 ms reduced
+peak root-relative wrist speed in the first 100 ms at 30/60/120 Hz from
+2.29/2.54/2.57 to 2.28/2.39/2.47 m/s. Over 160 ms peaks were identical.
+A 140 ms trial overlapped acceleration and raised the 30 Hz peak.
+Samples from 2.9 to 3.3 s matched the reference, including the approach to
+the second contact. No collision or input latency claim. The optional offline
+metrics helper reports peak ticks for visual review. Next run actual combat
+inputs and capture both blade endpoints independently of scheduled hits.

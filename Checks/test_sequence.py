@@ -42,3 +42,16 @@ class Playback(unittest.TestCase):
         with self.assertRaisesRegex(ValueError, "at 8"):
             compare(a, b, 30)
         compare(a, b, 30, edited=True)
+
+    def test_peaks_and_boundaries(self):
+        from sequence import metrics
+        a = list(rig(30))
+        a[90] = (*a[90][:14], a[90][14]+.02, *a[90][15:])
+        peaks = metrics(a, 30, 3, 4)
+        self.assertAlmostEqual(peaks["sole0_m"][0], .02)
+        self.assertEqual(peaks["sole0_m"][1], 90)
+        self.assertEqual(peaks["sole1_m"][0], 0)
+        self.assertEqual(peaks["root_mps"][0], 0)
+        self.assertEqual(peaks["pelvis_mps2"][0], 0)
+        self.assertGreater(peaks["wrist_relative_mps"][0], 3)
+        self.assertNotIn("sole0_m", metrics(a, 30, 0, 1))
