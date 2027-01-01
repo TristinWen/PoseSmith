@@ -192,3 +192,32 @@ requires identical clip/time keys, embeds paired PNGs and omits tickets.
 Open the HTML locally, select a clip, scrub or play at 1×, ½× or ¼×.
 Flag frame adds a temporary jump link until reload. Keep the HTML private.
 No frames are uploaded and no project assets are changed.
+
+## Motion tools PS16–27
+
+Runtime types are independent. Balance estimates support from caller weights. MotionIntent
+pins contact time. CreatureGait schedules limb phases. ClearanceArc checks a sampled
+swing against lift limits. SharedContact checks paired reach. WeaponLoad expects
+grip-relative vectors in metres. MotionStyle samples a local additive shoulder layer.
+Use MotionBudget.Due only for optional presentation, with elapsed milliseconds from
+the host. Keep simulation and contact solving on every tick.
+
+Adapters/visual.py screens paired GIFs for review. For a local editor session run
+`python Adapters/agent.py suite.json weights.json` with a trusted scenario manifest
+and a catalog shaped like `{"entries":[{"key":"swing","value":1}]}`.
+Send one JSON object per line, for example
+
+```json
+{"method":"motion.describe"}
+{"method":"motion.patch","version":0,"values":{"swing":0.6}}
+{"method":"motion.rollback","version":1}
+{"method":"motion.preview","case":"walk"}
+```
+
+Use motion.protect with a list of keys and motion.accept to update the session
+baseline. These operations require the current version. They never write assets
+or automatically bind values to preview scripts. motion.audit takes frames and
+limits. motion.compare takes before and after responses and requires the review SDK.
+Run one worker per project. A manifest case needs script and expect. Mark isolated
+true only for scripts reviewed to leave open scenes untouched. A CLI timeout
+may leave Unity working. Check the editor before starting another worker.

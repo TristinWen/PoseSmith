@@ -68,3 +68,5 @@
 !/Checks/test_service.py
 !/Adapters/agent.py
 !/Checks/test_agent.py
+!/Runtime/MotionBudget.cs
+!/Runtime/MotionBudget.cs.meta
