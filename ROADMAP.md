@@ -375,3 +375,6 @@ Estimate minimum braking time for constant torque about the grip. This does not 
 
 ### PS41 | predict support loss and sliding during a planted strike
 Use the capture point and planted anchors on level ground. Exclude flight, sliding and deliberate steps. Verified by the cumulative StrikePlan check against Unity 6.7 math on Mono.
+
+### PS42 | smooth the blade path through a locked contact
+Use shared contact velocity with explicit rest on a reversal. Recheck the swept edge after substitution. Verified by the cumulative StrikePlan check against Unity 6.7 math on Mono.

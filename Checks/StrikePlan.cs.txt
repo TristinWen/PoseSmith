@@ -29,6 +29,10 @@ class StrikeTests
         mass.Add(y,1);
         bool Stable(Vector3 velocity,Vector3 foot)=>StrikePlan.Supported(mass,velocity,1,foot,x,-x,x,.12f,.01f);
         Check(Stable(Vector3.zero,-x) && !Stable(z,-x) && !Stable(Vector3.zero,-x+z));
+        Vector3 Path(float t)=>StrikePlan.Sweep(-z,x*.1f,z,t,.4f);
+        Check(Path(0)==-z && Path(.4f)==x*.1f && Path(1)==z);
+        Check(((Path(.401f)-Path(.4f))-(Path(.4f)-Path(.399f))).magnitude<.0001f);
+        Check((Path(.401f)-Path(.399f)).z>.003f);
         Console.WriteLine("Passed");
     }
 }

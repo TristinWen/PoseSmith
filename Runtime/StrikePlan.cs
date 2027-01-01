@@ -84,5 +84,21 @@ namespace PoseSmith
             return Held(footA,footB,anchorA,anchorB,slip) &&
                 Balance.Outside(mass.Capture(velocity,height),footA,footB,radius)==0;
         }
+
+        // Two cubic spans with shared velocity at contact. Endpoints are at rest.
+        public static Vector3 Sweep(Vector3 wind,Vector3 hit,Vector3 follow,float t,float contact)
+        {
+            if(!(contact>0 && contact<1 && float.IsFinite(t))) throw new ArgumentOutOfRangeException();
+            var incoming=(hit-wind)/contact;
+            var outgoing=(follow-hit)/(1-contact);
+            float speed=Min(incoming.magnitude,outgoing.magnitude);
+            var velocity=(incoming.normalized+outgoing.normalized).normalized*speed;
+            if(Vector3.Dot(incoming,outgoing)<=0) velocity=Vector3.zero;
+            bool first=t<contact;
+            float u=first ? Clamp01(t/contact) : Clamp01((t-contact)/(1-contact));
+            float h=u*u*(3-2*u);
+            return first ? Vector3.Lerp(wind,hit,h)+velocity*(contact*u*u*(u-1))
+                         : Vector3.Lerp(hit,follow,h)+velocity*((1-contact)*u*(1-u)*(1-u));
+        }
     }
 }
