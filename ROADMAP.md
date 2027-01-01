@@ -256,3 +256,12 @@ up to 187.3 mm sampled vertical tread overlap to none measured. Six
 combinations also passed at 30 and 120 Hz. Rigid vertex samples exclude
 skirts, rails and continuous intersections. Contact area and arbitrary
 terrain remain open. Keep the host two-link solver and expression layer.
+
+### PS14 | Bounded search
+
+Preview.Search runs the current weight and up to 64 candidates against
+fresh host state. Return a finite lower-is-better score or null to reject.
+Nested edits are locked. Search restores weights on failure or by default.
+Only apply=true commits the winner to the session. In a five-value private
+run test the existing full weight won with 10.4 versus 255.2 m/s^2 at zero.
+This optimizes a single scalar, not visual quality or external assets.

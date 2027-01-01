@@ -4,6 +4,15 @@ using System;
 
 #if UNITY_EDITOR
 Preview.Reset();
+var grid = new[]{0f,.5f,1f};
+float score() => Mathf.Abs(Preview.Weight("x")-.4f);
+if (Preview.Search(Preview.Revision,"x",grid,()=>score())!=.5f || Preview.Weight("x")!=1)
+    throw new Exception("Search leaked");
+try { Preview.Search(Preview.Revision,"x",grid,()=>{ Preview.Reset(); return 0; }); throw new Exception("Lock failed"); }
+catch (InvalidOperationException) {}
+try { Preview.Search(Preview.Revision,"x",grid,()=>null,true); throw new Exception("Rejected all"); }
+catch (InvalidOperationException) {}
+if (Preview.Weight("x")!=1) throw new Exception("Rollback");
 int v0 = Preview.Revision;
 Preview.Apply(v0, new Dictionary<string,float>{{"strength",.4f}});
 try { Preview.Apply(v0, new Dictionary<string,float>()); throw new Exception("Stale edit"); }
