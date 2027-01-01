@@ -372,3 +372,6 @@ Three time channels advance the base and torso before the hand. The host supplie
 
 ### PS40 | bound weapon braking and check both grips
 Estimate minimum braking time for constant torque about the grip. This does not simulate wrist roll. Verified by the cumulative StrikePlan check against Unity 6.7 math on Mono.
+
+### PS41 | predict support loss and sliding during a planted strike
+Use the capture point and planted anchors on level ground. Exclude flight, sliding and deliberate steps. Verified by the cumulative StrikePlan check against Unity 6.7 math on Mono.

@@ -25,6 +25,10 @@ class StrikeTests
         var blade=WeaponLoad.Sample(x,z,1,.5f,.05f);
         Check(StrikePlan.BrakeTime(blade,10)>StrikePlan.BrakeTime(blade,20));
         Check(StrikePlan.Held(x,y,x,y,.01f) && !StrikePlan.Held(x,z,x,y,.01f));
+        var mass=new Balance();
+        mass.Add(y,1);
+        bool Stable(Vector3 velocity,Vector3 foot)=>StrikePlan.Supported(mass,velocity,1,foot,x,-x,x,.12f,.01f);
+        Check(Stable(Vector3.zero,-x) && !Stable(z,-x) && !Stable(Vector3.zero,-x+z));
         Console.WriteLine("Passed");
     }
 }

@@ -76,5 +76,13 @@ namespace PoseSmith
                 float.IsFinite(weapon.inertia+weapon.angularSpeed))) throw new ArgumentOutOfRangeException();
             return weapon.inertia*weapon.angularSpeed/torque;
         }
+
+        // Grounded samples only. Repeat a stance foot for single support.
+        public static bool Supported(Balance mass,Vector3 velocity,float height,Vector3 footA,
+            Vector3 footB,Vector3 anchorA,Vector3 anchorB,float radius,float slip)
+        {
+            return Held(footA,footB,anchorA,anchorB,slip) &&
+                Balance.Outside(mass.Capture(velocity,height),footA,footB,radius)==0;
+        }
     }
 }
