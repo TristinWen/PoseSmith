@@ -158,3 +158,16 @@ and world positions. Both 300-frame takes were inspected via frame sheets.
 This is an editor replay, not a player build. Remaining work includes
 independent pursuit directions, contact during interruption, correcting
 retraction particles before emission and reducing the tip speed regression.
+
+### PS04 runtime integration
+
+Integrated the two MIT runtime modules into the private game's active combat
+path. The hero adapter runs before weapon and ribbon generation, with a
+same-clock hit-stop correction and a reversible in-game toggle. A fresh editor
+stage replay compared the game paths directly, without post-processing poses.
+Across 30/60/120 Hz the simulation traces matched. The stock blade segment
+crossed the sampled enemy surface on 3/6 damage frames and the revised segment
+on 6/6. Peak current trail endpoint error was below 1 mm after correcting the
+held hit frame. These checks cover one scripted pursuit and the private rig.
+The comparison uses screenshots only. Old review images and traces are removed
+when refreshed. Next verify more entry distances and interruption cases.
