@@ -171,3 +171,12 @@ on 6/6. Peak current trail endpoint error was below 1 mm after correcting the
 held hit frame. These checks cover one scripted pursuit and the private rig.
 The comparison uses screenshots only. Old review images and traces are removed
 when refreshed. Next verify more entry distances and interruption cases.
+
+### PS02 staircase regression in the private host
+
+An inclined root path with a level gait let the shoe cross risers. Separate
+return flights, stationary support targets and toe/heel clearance corrected
+the sampled case. Both directions at 30, 60 and 120 Hz showed no measured
+tread penetration for one rig (222 low vertices per shoe, foot-bone transform).
+This route-specific host fix is not generic terrain support. Next check
+other footwear and measure support drift through turns.
