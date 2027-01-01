@@ -18,6 +18,20 @@ namespace PoseSmith
             this.height = height;
         }
 
+        public static Footprint Measure(Bounds localBounds)
+        {
+            var lo = localBounds.min;
+            var hi = localBounds.max;
+            if (localBounds.size.sqrMagnitude <= 0 || lo.y >= 0)
+                throw new System.ArgumentException("Missing sole below ankle");
+            return new Footprint(Mathf.Max(0,-lo.x),Mathf.Max(0,hi.x),
+                Mathf.Max(-lo.z,hi.z),-lo.y);
+        }
+
+        // Preserve the leading edge when the target shoe is longer.
+        public float Setback(Footprint reference, Vector3 localUphill) =>
+            Mathf.Max(0, Extent(localUphill)-reference.Extent(localUphill));
+
         public float Extent(Vector3 localDirection) =>
             Mathf.Max(-heel*localDirection.x, toe*localDirection.x)
             + halfWidth*Mathf.Abs(localDirection.z) - height*localDirection.y;

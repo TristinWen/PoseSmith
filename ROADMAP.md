@@ -246,3 +246,13 @@ lag in radians. Pulse accepts staggered onset and release times around a
 shared authored hit. Unity checks reverse sampling, phase order and contact
 at three rates. The host maps leg and claw phases to its existing chase.
 No physics impulses or automatic attack rewriting.
+
+### PS13 | Footwear retargeting
+
+Measure active shoe bounds in ankle space after an outfit swap. Setback
+preserves the uphill edge for longer shoes before solving the legs.
+On one private staircase 17 rig/outfit combinations at 60 Hz went from
+up to 187.3 mm sampled vertical tread overlap to none measured. Six
+combinations also passed at 30 and 120 Hz. Rigid vertex samples exclude
+skirts, rails and continuous intersections. Contact area and arbitrary
+terrain remain open. Keep the host two-link solver and expression layer.
