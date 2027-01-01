@@ -312,3 +312,6 @@ phase. TryOffset rejects blocked endpoints and excessive lift. A private
 stair query rejected linear ascent under a 25 cm budget. Earlier vertical
 rise needed 5.4/6.0/6.0 cm additional clearance. This is path planning
 against sampled heights, not navigation or continuous collision detection.
+
+### PS21 | Shared contact
+Tested two measured arm spans at three rates. At 60 Hz 148 samples admitted a common point and 152 rejected it. Reach spheres only, no collision or paired IK guarantee.

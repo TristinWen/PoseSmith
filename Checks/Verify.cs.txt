@@ -74,6 +74,10 @@ if(!clearance.TryOffset(.25f,.3f,out float dy) || Mathf.Abs(dy-.1f)>.0001f ||
     clearance.TryOffset(.5f,.05f,out _))throw new Exception("Clearance");
 clearance.Observe(1,0,.1f);
 if(clearance.TryOffset(1,1,out _))throw new Exception("Blocked plant");
+if(!SharedContact.Plan(Vector3.left,2,Vector3.right,2,Vector3.up*5,out var shared) ||
+    Mathf.Abs(shared.y-Mathf.Sqrt(3))>.0001f ||
+    SharedContact.Plan(Vector3.left,.4f,Vector3.right,.5f,Vector3.zero,out _))
+    throw new Exception("Shared contact");
 var intent = new StrikeIntent { windup=.1f, contact=.32f, release=.58f,
     localTip=.4f*Vector3.forward, target=new Vector3(.8f,.2f,0) };
 var wrist = new Pose(Vector3.zero,Quaternion.Euler(0,90,0));
