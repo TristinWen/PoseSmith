@@ -53,3 +53,7 @@ Expect 45 synthetic cases across 30, 60 and 120 Hz. For character evaluation com
 ## License
 
 Original code MIT. Decay adapts the normalized quintic from [InertializationForUnity](https://github.com/portalmk2/InertializationForUnity/blob/2ee028f663bda3384e00362d62dc70a94425a2ce/InertiaAlgorithm.cs) by portalmk2, with bounded velocity and a zero initial acceleration branch. Retain THIRD-PARTY-LICENSE.txt (BSD-3-Clause) in redistributions.
+
+## Audit after IK
+
+For each foot call MotionAudit.Frame at strictly increasing times with world wrist and support point positions. Mark support only during a stationary plant. Call Contact once per actual strike with measured tip, target and actual and planned seconds. Passes requires sustained support and the specified positive contact count. Tolerances use metres and seconds. Compare peak wrist speed separately. A pass says nothing about penetration or visual quality.

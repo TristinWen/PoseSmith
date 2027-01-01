@@ -15,6 +15,18 @@ if (intent.TrySample(wrist,wrist,Vector3.zero,.1f,.32f,out var rejected) ||
     rejected.position != wrist.position) throw new Exception("Invalid reach");
 if (!intent.TrySample(wrist,wrist,Vector3.zero,.5f,.6f,out var after) ||
     after.position != wrist.position) throw new Exception("Changed recovery");
+var audit = new MotionAudit();
+if (audit.Passes(1,1,1,1)) throw new Exception("Empty audit");
+audit.Frame(0,Vector3.zero,Vector3.zero,true);
+audit.Frame(.1f,Vector3.right,Vector3.right*.02f,true);
+audit.Frame(.2f,Vector3.right,Vector3.right,false);
+audit.Frame(.3f,Vector3.right,Vector3.right,true);
+audit.Contact(Vector3.zero,Vector3.up*.01f,.32f,.3f);
+if (!audit.Passes(1,.021f,.011f,.021f) || audit.Passes(2,1,1,1) ||
+    audit.Passes(1,.01f,1,1) || audit.Passes(1,1,.005f,1) || audit.Passes(1,1,1,.01f) ||
+    Mathf.Abs(audit.peakWristSpeed-10)>.001f) throw new Exception("Bad audit");
+audit.Frame(.3f,Vector3.zero,Vector3.zero,true);
+if (audit.Passes(1,1,1,1)) throw new Exception("Duplicate time");
 int count = 0;
 foreach (int fps in new[]{30,60,120})
 foreach (float duration in new[]{Transition.RunToIdle, Transition.RunToStrike, Transition.StrikeToStrike})
