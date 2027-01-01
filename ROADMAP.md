@@ -265,3 +265,14 @@ Nested edits are locked. Search restores weights on failure or by default.
 Only apply=true commits the winner to the session. In a five-value private
 run test the existing full weight won with 10.4 versus 255.2 m/s^2 at zero.
 This optimizes a single scalar, not visual quality or external assets.
+
+### PS15 | Offline review workbench
+
+The optional SDK adapter pairs motionCheck PNGs by clip and timestamp.
+The local HTML supports synchronized scrubbing, speed selection and
+temporary flags. Tested 55 paired host frames through the SDK response
+format and checked playback, next frame and flag navigation in Edge.
+Nine Python tests and six private editor scenarios passed. Reports retain
+images locally. No persistent approval, live AssetContinuum connection,
+scene writes or automatic visual grading. New work should validate more
+terrain and movement transitions, then add camera identity checks.

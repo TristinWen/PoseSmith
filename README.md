@@ -157,3 +157,38 @@ metres and a fixed sample frequency to sequence.stride_peaks. It returns
 largest simultaneous gap above ground. Use signed sole distances for actual
 contact. Ankle heights minus a rest offset give a proxy only. Compare the
 same time interval, speed and rate, with at least three samples.
+
+## Editor and offline workflow
+
+- Use Preview.Weight("balance") in a presentation channel. In the Unity
+  Editor use Preview.Apply with the current revision and a dictionary of
+  normalized weights. Preview.Reset restores authored values. Preview.Search
+  evaluates fresh takes with one unlocked weight. Return null for rejected
+  takes. Leave apply false until the result has been reviewed.
+- For rigid shoes call Footprint.Measure on the combined active mesh bounds
+  in ankle space. Use Setback along the local uphill direction before
+  computing clearance. Use PlaneLift on a planar surface or Rise for regular
+  stairs. The host supplies geometry, contact state and the final leg solve.
+- LoadChain takes absolute phase, lag and load offset in radians. Use
+  LoadChain.Pulse for layers with different onsets and one contact phase.
+- Call audit.inspect_take(frames, limits, repeat) for consecutive dictionaries
+  with tick starting at zero. Provide a nonnegative error for every limit
+  except repeat, which measures Euclidean distance between pose arrays.
+  Omit repeat from limits and arguments when no second take is available.
+- Run trusted Unity editor scenarios with
+  `python -B Adapters/scenarios.py path/to/suite.json [case ...]`.
+  Keep suite.json at the host root. Each entry maps a case name to a script
+  and expected success text, e.g. `{"run":{"script":"Tests/run.cs","expect":"PASS"}}`.
+  A script executes inside the editor with project access. It must bound
+  loops, clean up and emit the marker only after checking its assertions.
+
+### Local comparison player
+
+Add AssetContinuum/tools to PYTHONPATH. Run
+`python -B Adapters/workbench.py before.json after.json review.html`.
+Supply two motionCheck SDK responses for the same camera, speed, actor,
+lighting and revision, using one clip identifier per view. The player
+requires identical clip/time keys, embeds paired PNGs and omits tickets.
+Open the HTML locally, select a clip, scrub or play at 1×, ½× or ¼×.
+Flag frame adds a temporary jump link until reload. Keep the HTML private.
+No frames are uploaded and no project assets are changed.

@@ -44,3 +44,5 @@
 !/Runtime/Footprint.cs.meta
 !/Runtime/LoadChain.cs
 !/Runtime/LoadChain.cs.meta
+!/Adapters/workbench.py
+!/Checks/test_workbench.py
