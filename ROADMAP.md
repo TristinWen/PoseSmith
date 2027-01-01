@@ -369,3 +369,6 @@ Solve a shoulder-relative rear target. Preserve the input on overreach. Check bo
 
 ### PS39 | stagger leg torso and hand drive without shifting contact
 Three time channels advance the base and torso before the hand. The host supplies the original curves. Verified by the cumulative StrikePlan check against Unity 6.7 math on Mono.
+
+### PS40 | bound weapon braking and check both grips
+Estimate minimum braking time for constant torque about the grip. This does not simulate wrist roll. Verified by the cumulative StrikePlan check against Unity 6.7 math on Mono.

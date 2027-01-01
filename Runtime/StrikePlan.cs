@@ -65,5 +65,16 @@ namespace PoseSmith
 
         public static Vector3 Drive(float phase,float load,float contact,float strength)
             => new Vector3(Lead(phase,load,contact,strength),Lead(phase,load,contact,strength*.55f),phase);
+
+        // Grip sockets and measured hands are in the same frame. Supply the same pair twice for one hand.
+        public static bool Held(Vector3 a,Vector3 b,Vector3 socketA,Vector3 socketB,float tolerance)
+            => (a-socketA).magnitude<=tolerance && (b-socketB).magnitude<=tolerance;
+
+        public static float BrakeTime(WeaponLoad weapon,float torque)
+        {
+            if(!(torque>0 && float.IsFinite(torque) && weapon.inertia>0 && weapon.angularSpeed>=0 &&
+                float.IsFinite(weapon.inertia+weapon.angularSpeed))) throw new ArgumentOutOfRangeException();
+            return weapon.inertia*weapon.angularSpeed/torque;
+        }
     }
 }
