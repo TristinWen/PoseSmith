@@ -202,3 +202,12 @@ arm swing and biased compression toward loading. Three-second paired
 runs at 30/60/120 Hz matched actor positions, clock, hit counters and
 windup. This checks pursuit only. Inspect ground-relative foot travel,
 attack transitions and heavy recovery next. No host assets are included.
+
+### PS08 | Unified motion limits
+
+Use audit.inspect_take on consecutive frames with named nonnegative errors
+in consistent units. It reports the first breach and peak for each limit,
+including repeat drift. Missing channels and invalid values reject a take.
+The host must supply geometry and reference poses. No image scoring.
+
+Synthetic regression covers missing samples and a changed grip and pose.

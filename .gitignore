@@ -34,3 +34,5 @@
 !/Runtime/StrikeDrive.cs.meta
 !/Runtime/Pursuit.cs
 !/Runtime/Pursuit.cs.meta
+!/Adapters/audit.py
+!/Checks/test_audit.py
