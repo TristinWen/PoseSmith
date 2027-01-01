@@ -12,3 +12,5 @@
 !/Runtime.meta
 !/Checks/
 !/Checks/Verify.cs.txt
+!/Runtime/StrikeIntent.cs
+!/Runtime/StrikeIntent.cs.meta

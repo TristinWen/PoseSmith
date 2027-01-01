@@ -32,16 +32,19 @@ public sealed class WristDriver
 
 Try RunToIdle (160 ms), RunToStrike (150 ms) or StrikeToStrike (90 ms). Pass positive infinity for no deadline. Shorten windows for rapid inputs. Reset to default on teleports. Keep planted feet, root motion, input and hit logic outside the filter. Rotation uses shortest-path residual decay without angular velocity tracking. Position clamps incompatible velocities per axis to prevent residual overshoot. This is a transition primitive, not a gait generator.
 
+## Contact targeting
+
+Give StrikeIntent three times in seconds, a wrist-local tip offset, and a target in the same space as the sampled wrist and shoulder. Pass the unmodified contact pose at every sample. Evaluate the exact contact separately between frames. A false result requests replanning. This upper reach bound cannot guarantee joint feasibility after IK. Measure the solved tip again.
+
 ## Check
 
 From a Unity project connected to the Unity CLI, set $repo to this checkout in PowerShell. This exercises the source in an editor script without installing the package.
 
 ```powershell
-$src = Get-Content "$repo/Runtime/Transition.cs" -Raw
-$first = $src.IndexOf('public struct')
-$test = Join-Path $env:TEMP ("pose-" + [guid]::NewGuid() + ".cs")
+$files=Get-ChildItem "$repo/Runtime/*.cs"
+$test=Join-Path $env:TEMP ("pose-"+[guid]::NewGuid()+".cs")
 Copy-Item "$repo/Checks/Verify.cs.txt" $test
-Add-Content $test $src.Substring($first, $src.LastIndexOf('}') - $first)
+foreach($f in $files){$s=Get-Content $f -Raw;Add-Content $test $s.Substring($s.IndexOf('{')+1,$s.LastIndexOf('}')-$s.IndexOf('{')-1)}
 unity command script eval --file $test
 ```
 
