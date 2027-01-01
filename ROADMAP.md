@@ -324,3 +324,6 @@ Previewed a shoulder layer on a walking rig at three rates. Rotation stayed with
 
 ### PS24 | Channel revisions
 Exercised a four-channel local catalog, protected one channel and rolled a preview back from 0.8 to 1.0. Acceptance advances only the session baseline.
+
+### PS25 | Editor worker
+One process serves requests sequentially. Dirty scene rejected a normal case and allowed an explicitly isolated controller test. Timeout stops the worker, not Unity. No coordination across separate workers.

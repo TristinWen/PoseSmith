@@ -64,3 +64,5 @@
 !/Runtime/MotionStyle.cs.meta
 !/Adapters/revision.py
 !/Checks/test_revision.py
+!/Adapters/service.py
+!/Checks/test_service.py
