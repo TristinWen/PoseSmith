@@ -1,0 +1,37 @@
+# PoseSmith development plan
+
+One shared scenario drives the work. Run, brake, draw, cut, reverse, sheathe and return to running. Record baseline and candidate in the same scene at 30, 60 and 120 Hz. Keep the public package independent of the optional SceneReplay SDK. Use original synthetic fixtures in Git. Keep private rigs, game scripts, clips, previews, reports and tickets outside this repository.
+
+## Delivered foundations
+
+- Transition blends wrist targets before IK. It cannot correct gait by itself.
+- StrikeIntent schedules a bounded tip offset. Three heights on one private rig passed at the exact sampled contact with a virtual tip. This did not exercise moving collisions. Read shoulder pivots from rig bindings. Transform ancestry gave invalid reach on a flat rig.
+- MotionAudit records final foot drift, wrist speed, strike distance and timing. Supply actual contact events, never assign the scheduled timestamp as the observation.
+- Optional Python comparison pairs SceneReplay motion reviews. Hash differences flag review work. They do not grade animation.
+
+## Next independent tasks
+
+### PS01 | Reproducible full sequence
+Replay all seven phases twice at each rate. Record event order, support intervals and the original gameplay clock. Fail missing phases and report the earliest diverging sample. Keep a standalone public synthetic rig.
+
+### PS02 | Braking and planted turns
+Test both feet at three speeds and a reversal. Measure ground-relative drift during stance, root velocity and pelvis acceleration. Target no more than 1 cm stance drift on level ground. Preserve input and footstep times.
+
+### PS03 | Strike contact and reach
+Use a swept blade segment against moving targets at three heights and distances. Compare real collision events with the schedule. Target 1 cm and one simulation tick. Replan a legal step or reject impossible reach. Cover cuts and reversals.
+
+### PS04 | Follow-through and interrupts
+Carry shoulder, pelvis and wrist motion across cancels. Test an early dodge, interrupted draw and return to run. Compare angular velocity jumps and peak acceleration to baseline. Reject extra hits or input delay.
+
+### PS05 | Cross-rig constraints
+Repeat on short, tall and heeled rigs with explicit joint bindings. Detect elbow flips, excess extension and weapon penetration. Distinguish intentional contact. Preserve facial animation and independent outfit state.
+
+### PS06 | SceneReplay visual acceptance
+Use its existing character motionCheck and review extraction for compatible clips. Supply a separate runtime capture for procedural IK. Match view, lighting, actor revision and sample times. Reject stale pairs and inspect the worst frames alongside quantitative results.
+
+### PS07 | Agent edits and rollback
+Expose a bounded intent patch with units and locked channels. Preview changes, reject stale revisions and restore both recipe and pose after a failed check. Verify unrelated actors and authored timing are unchanged after reload.
+
+## Completion
+
+Each task needs a failing example, a targeted test, a documented limit and a scoped Conventional Commit. Run the full sequence in isolation before enabling a runtime change. Publish only generic code, synthetic tests and anonymized measurements.

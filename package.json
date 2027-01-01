@@ -1,6 +1,6 @@
 {
   "name":"com.tristinwen.posesmith",
-  "version":"0.1.0",
+  "version":"0.2.0",
   "displayName":"PoseSmith",
   "description":"Deadline-aware procedural pose transitions for Unity.",
   "unity":"6000.0",

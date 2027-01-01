@@ -1,11 +1,13 @@
 # PoseSmith
 
+[Development tasks and acceptance criteria](ROADMAP.md)
+
 Small Unity 6 package for procedural movement and attack transitions. It blends a moving target before IK and ends the correction at or before an authored contact. No motion database or character assets required.
 
 ## Install
 
 Use Package Manager → Install package from Git URL with
-`https://github.com/TristinWen/PoseSmith.git#v0.1.0`.
+`https://github.com/TristinWen/PoseSmith.git#v0.2.0`.
 Reference the PoseSmith assembly from your assembly definition.
 
 ## Drive one wrist
