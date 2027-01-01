@@ -351,3 +351,6 @@ Unity verified crossing capsules and point clearance. Contact regions must be ex
 
 ### PS33 | flag rear reach and wrong way elbow bends per sample
 Unity distinguished mirrored forward and rear wrists with identical lengths. Behind is a free guard policy, intentionally not used on a weapon wind-up.
+
+### PS34 | stage arm repairs and restore rejected poses
+Unity verified a reachable correction and exact rollback when all candidates collide. Repair operates on one sample and callers own continuity.

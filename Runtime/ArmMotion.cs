@@ -129,5 +129,22 @@ namespace PoseSmith
             if(cuff.Gap(blade)<0) result|=Fault.Weapon;
             return result;
         }
+
+        // Evaluate in scratch space. A failed search never mutates the supplied pose.
+        public static bool Repair(Limits rig,Chain original,Chain guide,Quaternion chest,int side,
+            Capsule body,Capsule blade,out Chain accepted)
+        {
+            accepted=original;
+            if(Inspect(rig,original,chest,side,body,blade)==Fault.None) return true;
+            for(int i=0;i<5;i++){
+                var outward=chest*Vector3.forward*(side*i*.12f*rig.Upper);
+                var pole=guide.Joint-guide.Root+outward;
+                if(!Solve(rig,original,guide.Tip+outward,pole,1,out var candidate)) continue;
+                if(Inspect(rig,candidate,chest,side,body,blade)!=Fault.None) continue;
+                accepted=candidate;
+                return true;
+            }
+            return false;
+        }
     }
 }
