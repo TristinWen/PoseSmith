@@ -378,3 +378,6 @@ Use the capture point and planted anchors on level ground. Exclude flight, slidi
 
 ### PS42 | smooth the blade path through a locked contact
 Use shared contact velocity with explicit rest on a reversal. Recheck the swept edge after substitution. Verified by the cumulative StrikePlan check against Unity 6.7 math on Mono.
+
+### PS43 | rank alternate loads without mutating approved keys
+Search nine signed offsets in author space. Host vetoes collisions and timing failures. The solver never writes assets. Verified by the cumulative StrikePlan check against Unity 6.7 math on Mono.

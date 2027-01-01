@@ -33,6 +33,9 @@ class StrikeTests
         Check(Path(0)==-z && Path(.4f)==x*.1f && Path(1)==z);
         Check(((Path(.401f)-Path(.4f))-(Path(.4f)-Path(.399f))).magnitude<.0001f);
         Check((Path(.401f)-Path(.399f)).z>.003f);
+        Check(StrikePlan.Choose(x,-x,z,.1f,p=>(p-z).sqrMagnitude,out var selected) && selected==.9f*x+.1f*z);
+        Check(!StrikePlan.Choose(x,-x,z,.1f,p=>float.NaN,out selected) && selected==x);
+        Check(StrikePlan.Choose(x,-x,z,.1f,p=>1,out selected) && selected==x);
         Console.WriteLine("Passed");
     }
 }

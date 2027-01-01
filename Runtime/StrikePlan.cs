@@ -100,5 +100,23 @@ namespace PoseSmith
             return first ? Vector3.Lerp(wind,hit,h)+velocity*(contact*u*u*(u-1))
                          : Vector3.Lerp(hit,follow,h)+velocity*((1-contact)*u*(1-u)*(1-u));
         }
+
+        // Offline search. The scorer must evaluate the whole motion on scratch data.
+        // Negative or nonfinite cost vetoes a candidate. Ties keep the earlier option.
+        public static bool Choose(Vector3 original,Vector3 rear,Vector3 lateral,float step,
+            Func<Vector3,float> cost,out Vector3 result)
+        {
+            result=original;
+            if(!(step>0 && float.IsFinite(step+original.sqrMagnitude+rear.sqrMagnitude+lateral.sqrMagnitude)))
+                throw new ArgumentOutOfRangeException();
+            float best=float.PositiveInfinity;
+            for(int i=0;i<9;i++){
+                int a=(i%3+1)%3-1, b=(i/3+1)%3-1;
+                var wind=original+(a*rear+b*lateral)*step;
+                float score=cost(wind);
+                if(score>=0 && score<best){ best=score; result=wind; }
+            }
+            return float.IsFinite(best);
+        }
     }
 }
