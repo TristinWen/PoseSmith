@@ -70,3 +70,6 @@
 !/Checks/test_agent.py
 !/Runtime/MotionBudget.cs
 !/Runtime/MotionBudget.cs.meta
+!/Runtime/ArmMotion.cs
+!/Runtime/ArmMotion.cs.meta
+!/Checks/ArmMotion.cs.txt

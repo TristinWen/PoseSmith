@@ -1,0 +1,7 @@
+using System;
+using UnityEngine;
+using static UnityEngine.Mathf;
+var lengths=new ArmMotion.Limits(.2f,.24f);
+if(!(lengths.Near>.1f && lengths.Far<.44f)) throw new Exception("flex range");
+try { new ArmMotion.Limits(0,1); throw new Exception("zero length"); }
+catch(ArgumentOutOfRangeException){}

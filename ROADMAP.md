@@ -333,3 +333,6 @@ Discovered seven scenarios and four channels, patched and rolled back in memory,
 
 ### PS27 | Presentation cadence
 Measured five seconds per rate in an editor host. Distant optional slots 38/75/150 vs 150/300/600 simulation ticks, two contacts each. Editor stage means 1.422/1.245/0.865 ms including reflection, not shipping frame times. Allocation counter failed calibration. Cadence shadow test only. Next measure allocations via profiler and investigate tip peaks before enabling LOD.
+
+### PS28 | derive joint reach from segment lengths
+Unity synthetic two-link reach and invalid-length checks passed. Flexion bounds are per rig. Axial motion needs separate validation.
