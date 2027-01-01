@@ -81,5 +81,31 @@ namespace PoseSmith
             float excess=Max(0,Quaternion.Angle(pelvis,chest)-freeAngle);
             return Quaternion.RotateTowards(pelvis,chest,excess*excess/(excess+14));
         }
+
+        public readonly struct Capsule
+        {
+            public readonly Vector3 A,B;
+            public readonly float Radius;
+            public Capsule(Vector3 a,Vector3 b,float radius)
+            {
+                if(!(radius>=0 && float.IsFinite(a.sqrMagnitude+b.sqrMagnitude+radius)))
+                    throw new System.ArgumentOutOfRangeException();
+                A=a; B=b; Radius=radius;
+            }
+
+            // Closest points on finite segments, including a zero-length sphere.
+            public float Gap(Capsule other)
+            {
+                var u=B-A; var v=other.B-other.A; var w=A-other.A;
+                float a=u.sqrMagnitude,b=Vector3.Dot(u,v),c=v.sqrMagnitude;
+                float d=Vector3.Dot(u,w),e=Vector3.Dot(v,w);
+                float den=a*c-b*b;
+                float t=den>1e-8f*a*c ? Clamp01((a*e-b*d)/den) : 0;
+                float s=a>0 ? Clamp01((b*t-d)/a) : 0;
+                t=c>0 ? Clamp01((e+b*s)/c) : 0;
+                s=a>0 ? Clamp01((b*t-d)/a) : 0;
+                return (w+u*s-v*t).magnitude-Radius-other.Radius;
+            }
+        }
     }
 }

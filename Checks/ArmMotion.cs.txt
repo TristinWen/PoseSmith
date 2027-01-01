@@ -17,3 +17,7 @@ if(!ArmMotion.Solve(lengths,fk,fk.Tip,Vector3.down,0,out var same) ||
 var counter=ArmMotion.Counter(lengths,Vector3.zero,yaw,yaw,1,1,0);
 if(Abs(counter.Joint.magnitude-.2f)>.0001f ||
     Quaternion.Angle(ArmMotion.PelvicFollow(Quaternion.identity,yaw),yaw)>54) throw new Exception("carry");
+var trunk=new ArmMotion.Capsule(Vector3.down,Vector3.up,.1f);
+var edge=new ArmMotion.Capsule(Vector3.left,Vector3.right,.02f);
+if(Abs(trunk.Gap(edge)+.12f)>.0001f ||
+   Abs(edge.Gap(new ArmMotion.Capsule(Vector3.up,Vector3.up,0))- .98f)>.0001f) throw new Exception("capsules");

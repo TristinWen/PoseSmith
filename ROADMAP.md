@@ -345,3 +345,6 @@ Unity checked FK endpoint recovery and rejection of overreach with a bounded fal
 
 ### PS31 | carry a counterbalancing arm through the planted turn
 Unity checked hip participation and counterarm length. Host supplies the support phase, foot contacts and force timing.
+
+### PS32 | check forearm clearance against body and weapon capsules
+Unity verified crossing capsules and point clearance. Contact regions must be excluded by the caller. Discrete samples cannot rule out tunnelling.
