@@ -180,3 +180,14 @@ the sampled case. Both directions at 30, 60 and 120 Hz showed no measured
 tread penetration for one rig (222 low vertices per shoe, foot-bone transform).
 This route-specific host fix is not generic terrain support. Next check
 other footwear and measure support drift through turns.
+
+### PS02 | Running load and reach
+
+A straight 3.5 m/s replay showed the knee extending before contact and a
+second upward pelvis impulse. Advancing the visual pelvis and changing the
+phase and amplitude of compression reduced peak vertical acceleration over
+one steady second from 44.4/108.6/255.2 to 9.8/10.3/10.4 m/s^2 at 30/60/120 Hz.
+The host uses its existing two-bone solver. Four matched views cover one
+second at normal and one-third speed. Toe/heel reference drift was below
+1 mm in sampled straight support windows. Turning, stops, sustained sprint,
+different shoes and input transitions require separate checks.

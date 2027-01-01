@@ -148,3 +148,12 @@ Hermite weighting. Rotation uses shortest-path residual decay. For retraction,
 Pursuit.Recover passes from ready through a low pose at halfway to live rest.
 Drive it from the weapon clock and cancel on an interrupt. Sample the ribbon
 after these corrections.
+
+## Running and pursuit checks
+
+Pass consecutive (pelvis height, left clearance, right clearance) triples in
+metres and a fixed sample frequency to sequence.stride_peaks. It returns
+(value, zero-based tick) for peak absolute vertical acceleration and the
+largest simultaneous gap above ground. Use signed sole distances for actual
+contact. Ankle heights minus a rest offset give a proxy only. Compare the
+same time interval, speed and rate, with at least three samples.

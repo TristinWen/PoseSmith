@@ -55,3 +55,15 @@ class Playback(unittest.TestCase):
         self.assertEqual(peaks["pelvis_mps2"][0], 0)
         self.assertGreater(peaks["wrist_relative_mps"][0], 3)
         self.assertNotIn("sole0_m", metrics(a, 30, 0, 1))
+
+    def test_stride_peaks(self):
+        from sequence import stride_peaks
+        for fps in (30, 60, 120):
+            trace = [(0, -.001, .3), (5/fps**2, .04, .2), (0, .3, 0)]
+            peaks = stride_peaks(iter(trace), fps)
+            self.assertAlmostEqual(peaks["vertical_mps2"][0], 10)
+            self.assertEqual(peaks["vertical_mps2"][1], 1)
+            self.assertEqual(peaks["flight_m"], (.04, 1))
+            for invalid in (trace[:2], trace+[(0, math.nan, 0)]):
+                with self.assertRaises(ValueError):
+                    stride_peaks(invalid, fps)

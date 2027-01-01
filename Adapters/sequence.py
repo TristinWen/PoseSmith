@@ -89,3 +89,25 @@ def metrics(rows, fps, start, stop):
             last = tuple(prev[k]-prev[k-6] for k in range(11, 14))
             record("wrist_relative_mps", fps*dist(wrist, last))
     return peaks
+
+def stride_peaks(samples, fps):
+    """Consecutive (pelvis height, left clearance, right clearance) in metres."""
+    if not isfinite(fps) or fps <= 0:
+        raise ValueError("invalid frequency")
+    heights = []
+    acceleration = flight = None
+    for tick, (y, left, right) in enumerate(samples):
+        if not all(map(isfinite, (y, left, right))):
+            raise ValueError(f"invalid sample at {tick}")
+        gap = max(0, min(left, right))
+        if flight is None or gap > flight[0]:
+            flight = gap, tick
+        if len(heights) == 2:
+            a = abs(y - 2*heights[1] + heights[0]) * fps**2
+            if acceleration is None or a > acceleration[0]:
+                acceleration = a, tick-1
+            heights.pop(0)
+        heights.append(y)
+    if acceleration is None:
+        raise ValueError("need at least three samples")
+    return {"vertical_mps2": acceleration, "flight_m": flight}
