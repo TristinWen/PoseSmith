@@ -14,3 +14,6 @@ if(ArmMotion.Solve(lengths,fk,Vector3.right,Vector3.down,1,out var bounded) ||
     Abs(Vector3.Distance(bounded.Joint,bounded.Tip)-.24f)>.0001f) throw new Exception("unreachable");
 if(!ArmMotion.Solve(lengths,fk,fk.Tip,Vector3.down,0,out var same) ||
     Vector3.Distance(same.Joint,fk.Joint)>.0001f) throw new Exception("FK");
+var counter=ArmMotion.Counter(lengths,Vector3.zero,yaw,yaw,1,1,0);
+if(Abs(counter.Joint.magnitude-.2f)>.0001f ||
+    Quaternion.Angle(ArmMotion.PelvicFollow(Quaternion.identity,yaw),yaw)>54) throw new Exception("carry");

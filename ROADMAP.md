@@ -342,3 +342,6 @@ Unity checked rotated rear reach and mirrored bend guidance. Uses the existing s
 
 ### PS30 | blend forward poses with bounded two link targets
 Unity checked FK endpoint recovery and rejection of overreach with a bounded fallback. Pole chooses the bend plane.
+
+### PS31 | carry a counterbalancing arm through the planted turn
+Unity checked hip participation and counterarm length. Host supplies the support phase, foot contacts and force timing.

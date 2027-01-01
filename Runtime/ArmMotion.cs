@@ -63,5 +63,23 @@ namespace PoseSmith
             pose=new Chain(fk.Root,fk.Root+axis*x+bend.normalized*radius,fk.Root+axis*span);
             return Abs(span-d)<1e-5f;
         }
+
+        // Independent support and chest frames allow the ribs to lead the hand.
+        public static Chain Counter(Limits rig,Vector3 socket,Quaternion pelvis,Quaternion chest,
+            int side,float load,float follow)
+        {
+            var carry=Quaternion.Slerp(pelvis,chest,.78f);
+            float drive=Clamp01(load)-Clamp01(follow);
+            var upper=carry*Quaternion.Euler(-side*21,0,-12+19*drive)*Vector3.down;
+            var lower=carry*Quaternion.Euler(-side*5,-side*9,74+24*drive)*Vector3.down;
+            var elbow=socket+ShoulderSwing(chest,upper)*rig.Upper;
+            return new Chain(socket,elbow,elbow+lower*rig.Lower);
+        }
+
+        public static Quaternion PelvicFollow(Quaternion pelvis,Quaternion chest,float freeAngle=40)
+        {
+            float excess=Max(0,Quaternion.Angle(pelvis,chest)-freeAngle);
+            return Quaternion.RotateTowards(pelvis,chest,excess*excess/(excess+14));
+        }
     }
 }
