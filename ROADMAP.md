@@ -318,3 +318,6 @@ Tested two measured arm spans at three rates. At 60 Hz 148 samples admitted a co
 
 ### PS22 | Weapon load
 Moving grip replay with assumed 1.5 kg, 40% balance and 200 ms stop yielded 25.13/29.50/36.60 m/s peaks. Sampling sensitivity remains open. Rod estimate only, no axial roll or gameplay changes.
+
+### PS23 | Style
+Previewed a shoulder layer on a walking rig at three rates. Rotation stayed within 0.8–4 degrees and was restored before baseline checks. Visual selection pending.
