@@ -76,3 +76,17 @@ channels. The result contains footstep ticks and half-open support intervals. Ca
 every simulation tick from zero, including pauses only when simulation time advances.
 Check the expected duration and required events separately for each scenario.
 Checks/test_sequence.py provides an analytic point rig for testing the recorder contract.
+
+## Planned turns
+
+Before planting, call Stance.TryPlant with a preferred ground point, predicted
+entry and exit hip projections, and a conservative horizontal reach in metres.
+Use the tightest reach over the support interval. A false result requires a step
+or a new trajectory. Cache a successful anchor until lift-off. Only straight
+projected travel is covered. Check intermediate poses for curved turns.
+
+Keep one PelvisHeight per actor. Before IK, sample the desired height with the
+minimum reachable height ceiling from both legs, simulation dt and a smoothing
+time in seconds (try 0.055). Reset to default on teleports. Recompute hip sockets
+and solve the legs against unchanged foot targets. The ceiling takes precedence
+over smoothing. Measure final sole points independently of target positions.

@@ -47,3 +47,16 @@ showed 205 m/s² peak pelvis acceleration and a wrist jump at the second cut.
 This uses a scripted clock, real rig and path samples with a virtual blade.
 Draw and return are weighted reaches. Full gameplay, all stance intervals and
 weapon attachment remain open. Next measure the pivot and smooth the handoff.
+
+### PS02 first pivot experiment
+
+At 5.3 m/s the original pivot anchor fell outside leg reach as braking continued.
+In the PS01 matrix, planning before contact with 0.42 m horizontal reach reduced
+maximum ankle-underfoot drift at 30/60/120 Hz from 0/123/205 mm to below 1 mm
+on both sides during normalized pivot [0.25, 0.58]. This point excludes toe yaw.
+A 55 ms visual height filter with leg reach limits reduced one direction's
+3.5 m/s peak pelvis acceleration over 0.9–1.8 s from 79/205/393 to 41/46/48 m/s².
+Root motion and recorded step ticks were preserved. At 5.3 m/s and 60 Hz the
+peak worsened from 129.99 to 130.44. Slow-motion frames show close boot passes.
+Do not enable by default. Check swing clearance, toe rotation, resume impacts
+and curved paths next. No new dependencies or game assets.

@@ -22,3 +22,7 @@
 !/ROADMAP.md
 !/Adapters/sequence.py
 !/Checks/test_sequence.py
+!/Runtime/PelvisHeight.cs
+!/Runtime/PelvisHeight.cs.meta
+!/Runtime/Stance.cs
+!/Runtime/Stance.cs.meta

@@ -61,4 +61,28 @@ foreach (float velocity in new[]{-100f, -12f, -2f, 0f, 30f})
     if (blend.Sample(target,0).position != target.position) throw new Exception("Immediate contact");
     count++;
 }
+foreach (int hz in new[]{30,60,120})
+foreach (float speed in new[]{1.93f,3.5f,5.3f})
+foreach (int side in new[]{-1,1})
+{
+    var start = new Vector2(0,side*.1f);
+    var end = start + Vector2.right*(speed*.08f);
+    if (!Stance.TryPlant(start-Vector2.right*.3f,start,end,.42f,out var anchor))
+        throw new Exception("Feasible plant rejected");
+    var filter = new PelvisHeight();
+    float y = filter.Sample(.8f,1,0,.043f);
+    for (int i=0;i<=hz;i++)
+    {
+        var hip = Vector2.Lerp(start,end,(float)i/hz);
+        if (Vector2.Distance(hip,anchor)>.42001f) throw new Exception("Overextended stance");
+        float next = filter.Sample(.55f,1,1f/hz,.043f);
+        if (!(next >= .54999f && next <= y && y-next < .15f)) throw new Exception("Height jump");
+        y = next;
+    }
+    if (y>.5501f || filter.Sample(.9f,.5f,1f/hz,.043f)>.5f)
+        throw new Exception("Height bound");
+}
+if (Stance.TryPlant(Vector2.zero,Vector2.zero,Vector2.right,.4f,out _) ||
+    Stance.TryPlant(Vector2.zero,Vector2.zero,Vector2.right,float.NaN,out _))
+    throw new Exception("Invalid plant accepted");
 return count+" transition checks passed";
