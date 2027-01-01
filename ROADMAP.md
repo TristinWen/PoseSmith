@@ -354,3 +354,6 @@ Unity distinguished mirrored forward and rear wrists with identical lengths. Beh
 
 ### PS34 | stage arm repairs and restore rejected poses
 Unity verified a reachable correction and exact rollback when all candidates collide. Repair operates on one sample and callers own continuity.
+
+### PS35 | capture four matched views of a frozen sample
+Unity checked four optical axes. Review renders front, side, rear and oblique views with camera restoration. A human must still judge motion and occlusion.

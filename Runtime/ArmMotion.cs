@@ -146,5 +146,34 @@ namespace PoseSmith
             }
             return false;
         }
+
+        public static Pose View(Vector3 focus,Quaternion facing,float radius,int view)
+        {
+            if(!(radius>0 && float.IsFinite(radius)) || view<0 || view>=4)
+                throw new System.ArgumentOutOfRangeException();
+            float yaw=view==3 ? 45 : view*90;
+            var eye=facing*Quaternion.Euler(0,yaw,0)*Vector3.right*radius;
+            return new Pose(focus+eye,Quaternion.LookRotation(-eye,facing*Vector3.up));
+        }
+
+        // Host callback reads its own render target. Never advance the simulation here.
+        public static void Review(Camera camera,Vector3 focus,Quaternion facing,float radius,
+            System.Action<int> capture)
+        {
+            var t=camera.transform;
+            var saved=new Pose(t.position,t.rotation);
+            var active=RenderTexture.active;
+            try{
+                for(int i=0;i<4;i++){
+                    var pose=View(focus,facing,radius,i);
+                    t.SetPositionAndRotation(pose.position,pose.rotation);
+                    camera.Render();
+                    capture(i);
+                }
+            }finally{
+                t.SetPositionAndRotation(saved.position,saved.rotation);
+                RenderTexture.active=active;
+            }
+        }
     }
 }

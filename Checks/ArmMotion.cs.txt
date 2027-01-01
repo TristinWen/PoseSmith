@@ -29,3 +29,8 @@ if(!ArmMotion.Repair(lengths,rear,fk,Quaternion.identity,1,far,far,out var fixed
    fixedArm.Tip.x<.23f) throw new Exception("repair");
 if(ArmMotion.Repair(lengths,rear,fk,Quaternion.identity,1,new ArmMotion.Capsule(Vector3.zero,Vector3.zero,1),far,out var rollback) ||
    rollback.Tip!=rear.Tip) throw new Exception("rollback");
+for(int i=0;i<4;i++){
+    var view=ArmMotion.View(Vector3.zero,yaw,3,i);
+    if(Vector3.Distance(view.position+view.rotation*Vector3.forward*3,Vector3.zero)>.0001f)
+        throw new Exception("camera");
+}
