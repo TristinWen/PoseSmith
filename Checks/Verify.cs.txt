@@ -1,0 +1,38 @@
+using UnityEngine;
+using System;
+
+int count = 0;
+foreach (int fps in new[]{30,60,120})
+foreach (float duration in new[]{Transition.RunToIdle, Transition.RunToStrike, Transition.StrikeToStrike})
+foreach (float velocity in new[]{-100f, -12f, -2f, 0f, 30f})
+{
+    float dt = 1f/fps;
+    var from = new Pose(Vector3.right, Quaternion.Euler(0,179,0));
+    var previous = new Pose(from.position - Vector3.right*velocity*dt, from.rotation);
+    var target = new Pose(Vector3.zero, Quaternion.Euler(0,-179,0));
+    var blend = new Transition();
+    float end = Mathf.Min(.11f, duration);
+    blend.Begin(previous, from, target, Vector3.zero, dt, duration, .11f);
+    var first = blend.Sample(target, 0);
+    if (first.position != from.position || Quaternion.Angle(first.rotation, from.rotation) > .1f)
+        throw new Exception("Entry discontinuity");
+    float last = 1;
+    for (int i=0; i<fps; i++)
+    {
+        float time = i*dt;
+        target.position = Vector3.up*time;
+        var pose = blend.Sample(target,time);
+        float x = pose.position.x;
+        if (!float.IsFinite(x) || x < -.00001f || x > last+.00001f ||
+            pose.position.y != time || Quaternion.Angle(pose.rotation,target.rotation)>2.1f)
+            throw new Exception("Overshoot or target lag");
+        last = x;
+    }
+    var final = blend.Sample(target,end);
+    if (final.position != target.position || final.rotation != target.rotation)
+        throw new Exception("Missed deadline");
+    blend.Begin(previous,from,target,Vector3.zero,0,duration,0);
+    if (blend.Sample(target,0).position != target.position) throw new Exception("Immediate contact");
+    count++;
+}
+return count+" transition checks passed";

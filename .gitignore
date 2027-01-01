@@ -1,0 +1,14 @@
+*
+!/.gitignore
+!/LICENSE
+!/README.md
+!/THIRD-PARTY-LICENSE.txt
+!/package.json
+!/Runtime/
+!/Runtime/Transition.cs
+!/Runtime/Transition.cs.meta
+!/Runtime/PoseSmith.asmdef
+!/Runtime/PoseSmith.asmdef.meta
+!/Runtime.meta
+!/Checks/
+!/Checks/Verify.cs.txt
