@@ -290,3 +290,11 @@ from seconds and local offsets. Cubic paths share velocity at impact.
 Replayed two real blade contacts at three rates with the observed tips
 as target constraints. This tests timing and interpolation, not independent
 target acquisition, reach or a full-body controller.
+
+### PS18 | Visual review selection
+With optional Pillow installed run python -B Adapters/visual.py paired.gif.
+Reports absolute change, motion and excess motion versus the original with
+inclusive frame windows. Five real paired takes flagged a stop in frames
+30–34 of the creature walk. A visual check showed a fast upright recovery.
+The score measures pixel change, not naturalness or broken contacts. Use
+fixed framing and inspect flagged windows before accepting edits.

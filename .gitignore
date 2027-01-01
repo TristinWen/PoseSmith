@@ -50,3 +50,5 @@
 !/Runtime/Balance.cs.meta
 !/Runtime/MotionIntent.cs
 !/Runtime/MotionIntent.cs.meta
+!/Adapters/visual.py
+!/Checks/test_visual.py
