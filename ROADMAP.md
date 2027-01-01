@@ -387,3 +387,6 @@ Check sample and view order. The host owns scene reset and render target. Camera
 
 ### PS45 | audit full strike sequences and report failing frames
 Run each declared cut at 30/60/120 Hz. Feed per-frame rig and collision results via valid. Review flags manually for hit stop. Coverage depends on the host catalogue. Verified by the cumulative StrikePlan check against Unity 6.7 math on Mono.
+
+### PS45 | integration evidence
+A Unity host verified one opening cut at 30, 60 and 120 Hz against actual blade contact and trail samples. Entry blending erased the load at 30 Hz. An earlier blend exposed a trail gap. The adjusted load clears before impact. Skip repeated simulation clocks and compare unit tangents across a shortened hit-stop interval. Four views were captured over 36 samples. Wider body regression does not certify all grips or cut directions. Next, calibrate palm axes and define signed intents per weapon before extending automatic acceptance.
