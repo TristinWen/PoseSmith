@@ -1,0 +1,19 @@
+using System;
+using PoseSmith;
+using UnityEngine;
+
+class StrikeTests
+{
+    static void Check(bool ok) { if(!ok) throw new Exception("StrikePlan regression"); }
+    static void Main()
+    {
+        var x=Vector3.right;
+        var y=Vector3.up;
+        var z=Vector3.forward;
+        var rig=new ArmMotion.Limits(1,1);
+        var arm=new ArmMotion.Chain(Vector3.zero,-y,x-y);
+        bool Pass(Vector3 palm,Vector3 pole)=>StrikePlan.Anatomical(rig,arm,palm,pole,120,40);
+        Check(Pass(x,-y) && !Pass(-x,-y) && !Pass(x,y));
+        Console.WriteLine("Passed");
+    }
+}

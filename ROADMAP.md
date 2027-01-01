@@ -357,3 +357,6 @@ Unity verified a reachable correction and exact rollback when all candidates col
 
 ### PS35 | capture four matched views of a frozen sample
 Unity checked four optical axes. Review renders front, side, rear and oblique views with camera restoration. A human must still judge motion and occlusion.
+
+### PS36 | validate sword arm reach and wrist alignment
+Check calibrated palm, elbow pole, flex and segment lengths. Axial roll needs a separate orientation check. Verified by the cumulative StrikePlan check against Unity 6.7 math on Mono.
