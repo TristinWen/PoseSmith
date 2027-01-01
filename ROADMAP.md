@@ -139,3 +139,22 @@ error from 134 mm to below 1 mm. Old trail history stays in world space.
 The private preview rebuilds strike effects after pose correction. Move the
 hook before effects for production. The endpoint test excludes ribbon history,
 partial formation and particle motion.
+
+### PS04 chase, chain and retraction
+
+Paired five-second previews used the real stage, battle lens, impact timing,
+unmodified enemy recovery and third-phase AI. A scripted starting phase and
+inputs exercised chase, two cuts, enemy rush, dodge and liquid blade return.
+At 30/60/120 Hz each pair matched simulation clocks, positions, damage events
+and enemy states. Both observed damage events followed schedule by 2.20 and
+4.31 ms respectively. A guard-to-tip segment crossed torso triangles on all
+six revised event frames. Damage is still decided by gameplay range and phase.
+
+At 60 Hz in 1.22–1.31 simulation seconds, wrist peak acceleration dropped
+410 to 259 m/s² with local carry and an adapter-specific intermediate target.
+Tip peak speed rose 12.61 to 13.87 m/s. During return (2.76–3.29 s) wrist
+peak speed fell 10.64 to 2.08 m/s. These differences use frame intervals
+and world positions. Both 300-frame takes were inspected via frame sheets.
+This is an editor replay, not a player build. Remaining work includes
+independent pursuit directions, contact during interruption, correcting
+retraction particles before emission and reducing the tip speed regression.

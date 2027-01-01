@@ -33,5 +33,36 @@ namespace PoseSmith
             width = (grip-tip)*fraction;
             return true;
         }
+
+        // Carry the outgoing local wrist velocity as a bounded Hermite residual.
+        // Sample incoming at elapsed time. All times are simulation seconds.
+        public static Pose Carry(Pose incoming, Pose entry, Pose shown, Vector3 relativeVelocity,
+            float elapsed, float window, float limit)
+        {
+            if (!float.IsFinite(elapsed) || !float.IsFinite(window) || !float.IsFinite(limit) ||
+                limit < 0 || !float.IsFinite(relativeVelocity.sqrMagnitude))
+                throw new System.ArgumentOutOfRangeException();
+            if (window <= 0 || elapsed >= window) return incoming;
+            float t = Mathf.Clamp01(elapsed/window);
+            float u = 1-t;
+            float weight = u*u*(1+2*t);
+            incoming.position += weight*(shown.position-entry.position)
+                + Vector3.ClampMagnitude(relativeVelocity*window,limit)*t*u*u;
+            var delta = shown.rotation*Quaternion.Inverse(entry.rotation);
+            incoming.rotation = Quaternion.Slerp(Quaternion.identity,delta,weight)*incoming.rotation;
+            return incoming;
+        }
+
+        // Return to the live rest pose as the weapon retracts.
+        public static Pose Recover(Pose rest, Pose ready, Pose low, float phase)
+        {
+            if (!float.IsFinite(phase)) throw new System.ArgumentOutOfRangeException(nameof(phase));
+            float t = Mathf.Clamp01(phase);
+            float k = Mathf.SmoothStep(0,1,t);
+            float arc = 4*k*(1-k);
+            return new Pose(Vector3.Lerp(ready.position,rest.position,k)
+                + arc*(low.position-(ready.position+rest.position)*.5f),
+                Quaternion.Slerp(Quaternion.Slerp(ready.rotation,rest.rotation,k),low.rotation,arc));
+        }
     }
 }

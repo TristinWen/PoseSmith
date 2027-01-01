@@ -138,3 +138,13 @@ and m/s. Snapshot the resulting stance targets until release. Check leg reach
 and handle reversals separately. After final IK use Pursuit.SyncTrail on the
 newest ribbon sample with the exact simulation timestamp. Provide the actual
 tip and grip and a width fraction in [0,1]. Rebuild the ribbon before rendering.
+
+## Combo and recovery
+
+Pursuit.Carry accepts the incoming pose now and at entry, the last displayed
+pose and outgoing minus incoming velocity in one local space. Cap the window
+at time to contact. The limit in metres bounds velocity times window before
+Hermite weighting. Rotation uses shortest-path residual decay. For retraction,
+Pursuit.Recover passes from ready through a low pose at halfway to live rest.
+Drive it from the weapon clock and cancel on an interrupt. Sample the ribbon
+after these corrections.

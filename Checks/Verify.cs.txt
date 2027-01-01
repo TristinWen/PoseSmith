@@ -171,4 +171,29 @@ if (Pursuit.SyncTrail(2,1,Vector3.zero,Vector3.right,.5f,ref endpoint,ref ribbon
     !Pursuit.SyncTrail(2,2,Vector3.zero,Vector3.right,.5f,ref endpoint,ref ribbon) ||
     endpoint!=Vector3.right || ribbon!=Vector3.left*.5f)
     throw new Exception("Stale trail");
-return drives+" drive checks, "+sweeps+" sweep checks and "+count+" transition checks passed";
+int links=0;
+foreach (int fps in new[]{30,60,120})
+{
+    Pose rest=new Pose(Vector3.zero,Quaternion.identity);
+    Pose ready=new Pose(Vector3.right,Quaternion.Euler(0,70,0));
+    Pose low=new Pose(Vector3.down,Quaternion.Euler(0,15,0));
+    Vector3 velocity=Vector3.up*2;
+    var first=Pursuit.Carry(rest,rest,ready,velocity,0,.08f,.3f);
+    if (first.position!=ready.position || Quaternion.Angle(first.rotation,ready.rotation)>.05f)
+        throw new Exception("Broken link");
+    for (int i=1;i<=fps;i++)
+    {
+        float t=(float)i/fps;
+        var pose=Pursuit.Carry(rest,rest,ready,velocity,t,.08f,.3f);
+        if(t>=.08f && (pose.position!=rest.position || pose.rotation!=rest.rotation))
+            throw new Exception("Late carry");
+        if(t<.08f && !(pose.position.y>0 && pose.position.y<.05f))
+            throw new Exception("Lost outgoing velocity");
+    }
+    if(Pursuit.Recover(rest,ready,low,0).position!=ready.position ||
+       Pursuit.Recover(rest,ready,low,.5f).position!=low.position ||
+       Pursuit.Recover(rest,ready,low,1).position!=rest.position)
+        throw new Exception("Recovery landmarks");
+    links++;
+}
+return links+" link checks, "+drives+" drive checks, "+sweeps+" sweep checks and "+count+" transition checks passed";
