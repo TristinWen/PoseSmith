@@ -54,3 +54,5 @@
 !/Checks/test_visual.py
 !/Runtime/CreatureGait.cs
 !/Runtime/CreatureGait.cs.meta
+!/Runtime/ClearanceArc.cs
+!/Runtime/ClearanceArc.cs.meta

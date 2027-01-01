@@ -305,3 +305,10 @@ Release holds residual load through a stop and respects zero dt. Synthetic
 four-limb test maintains two contacts. Private biped test reduced peak
 lateral body speed during a stop from 2.58 to 0.72 m/s at 60 Hz. Paired
 replays at three rates preserved game state. No automatic skeleton inference.
+
+### PS20 | Sampled environment clearance
+Observe the uncorrected sole height and local obstacle envelope at each
+phase. TryOffset rejects blocked endpoints and excessive lift. A private
+stair query rejected linear ascent under a 25 cm budget. Earlier vertical
+rise needed 5.4/6.0/6.0 cm additional clearance. This is path planning
+against sampled heights, not navigation or continuous collision detection.
