@@ -167,7 +167,11 @@ namespace PoseSmith
                 if(i>0 && (tips[i]-tips[i-1]).magnitude*hz>maxSpeed) issue|=Issue.Speed;
                 if(i==contact){
                     if(depth<rear) issue|=Issue.Load;
-                    if(!Aligned(cut,side,tips[i-1],tips[i+1])) issue|=Issue.Direction;
+                    // Hit stop shortens one chord. Give each travel direction equal weight.
+                    var approach=(tips[i]-tips[i-1]).normalized;
+                    var exit=(tips[i+1]-tips[i]).normalized;
+                    if(approach==Vector3.zero || Vector3.Dot(approach,direction)<=0 ||
+                       !Aligned(cut,side,-approach,exit)) issue|=Issue.Direction;
                     if(!(Vector3.Dot(tips[i+1]-tips[i],direction)>0)) issue|=Issue.Follow;
                 }
                 if(!valid(i)) issue|=Issue.Constraint;
