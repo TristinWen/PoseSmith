@@ -220,3 +220,12 @@ invalid patches are rejected before mutation. Reset discards all overrides.
 Entering play clears overrides. Players return the authored weight.
 Unity verification covers reset, invalid patches and stale revisions.
 The host exposes running balance and pursuit weight. No recipe writes.
+
+### PS10 | Unity scenario runner
+
+Run python -B Adapters/scenarios.py path/to/suite.json [names...].
+The project-root JSON maps names to {"script":"Tests/run.cs","expect":"PASS"}.
+Only run trusted local scripts. The host supplies input and fixed clocks.
+Verified movement, turns, stairs, pursuit, combo and dodge scenarios across
+five scripts. UTF-8 decoding fixed a Windows error masking CLI failures.
+No player build or simulated OS input.

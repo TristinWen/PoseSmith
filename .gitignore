@@ -38,3 +38,5 @@
 !/Checks/test_audit.py
 !/Runtime/Preview.cs
 !/Runtime/Preview.cs.meta
+!/Adapters/scenarios.py
+!/Checks/test_scenarios.py
