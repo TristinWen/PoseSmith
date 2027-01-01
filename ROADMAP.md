@@ -103,3 +103,27 @@ gave 8/18 overlaps at all three rates. The remaining ten plans were rejected
 by length or angle. This offline experiment rotates the blade only. Some first
 overlaps precede the schedule by about 16 ms, exceeding one 120 Hz tick.
 Next solve the wrist with arm limits, check timing and plan a step for misses.
+
+### PS03 grounded strikes and gameplay events
+
+Added a two-step drive with separate loading, pelvic rotation, torso and
+wrist channels. Six rate/contact tests cover support order and peak alignment.
+An isolated editor adapter drove the actual combat simulation, actor, weapon
+mesh and enemy. The first input sequence selected a different combo. Waiting
+for expiry enabled draw, horizontal cut and reverse. The paired continuous
+takes delay enemy retaliation via a local recovery setting. Separate draw
+and two-cut tests used the original recovery. All used training mode.
+
+At 30/60/120 Hz the paired takes preserved root, damage and hit serial timing.
+Observed game clock minus scheduled time was +1.86/+2.20/+4.31 ms in attack
+order. Game damage uses range and phase. A separate line from the guard to
+the current mesh tip intersected torso or thigh triangles on 6/9 baseline
+damage frames and 9/9 revised frames. The reversal previously passed early.
+The isolated longer-range opener also missed until forward reach and pitch
+were adjusted. Independent original-recovery checks then passed 9/9.
+At 60 Hz frames with both ankles over 20 mm above reference fell from 15 to
+zero. Peak wrist speed rose from 15.17 to 15.40 m/s. The initial combo reset
+caused a pelvis spike at 120 Hz, fixed by carrying the previous offset.
+These are sampled intersections, not continuous volume or sole tests.
+The adapter runs after presentation, so trails may lag corrected wrists.
+Next integrate before effects and check moving targets, recovery and spacing.

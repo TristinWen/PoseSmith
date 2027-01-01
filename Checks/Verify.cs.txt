@@ -135,4 +135,28 @@ if (!aim.TryAim(30,out var correction) ||
 aim.center=Vector3.right*1.01f;
 if (aim.TryAim(45,out var fallback) || fallback!=Quaternion.identity)
     throw new Exception("Blade stretched");
-return sweeps+" sweep checks and "+count+" transition checks passed";
+int drives=0;
+foreach(int hz in new[]{30,60,120})
+foreach(float contact in new[]{.36f,.43f})
+{
+    StrikeDrive Sample(float t) => StrikeDrive.Sample(t,contact,Vector3.zero,
+        Vector3.left,Vector3.right,Vector3.zero,.1f);
+    for(int i=0;i<=hz;i++)
+    {
+        float t=(float)i/hz;
+        var d=Sample(t);
+        if(d.lead.y>0 && d.rear.y>0 || t>=contact && d.lead!=Vector3.right ||
+           d.drive<0 || d.drive>1 || d.load<0 || d.load>1)
+            throw new Exception("Unstable support");
+    }
+    var hitDrive=Sample(contact);
+    hitDrive.Power(true,-11,out var shift,out var pelvis,out var torso,out var turn);
+    if(hitDrive.drive!=1 || shift.x<=0 || Sample(0).lead!=Vector3.zero ||
+       Sample(1).rear!=Vector3.zero || Sample(1).drive!=0 ||
+       Quaternion.Angle(turn,Quaternion.Euler(0,-11,0))>.05f ||
+       Quaternion.Angle(pelvis,Quaternion.identity)<15 ||
+       Quaternion.Angle(torso,Quaternion.identity)<4)
+        throw new Exception("Strike phase alignment");
+    drives++;
+}
+return drives+" drive checks, "+sweeps+" sweep checks and "+count+" transition checks passed";

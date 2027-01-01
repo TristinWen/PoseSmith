@@ -117,3 +117,15 @@ On success, pre-multiply wrist orientation by the returned world rotation, easin
 from identity to full correction at contact and back during follow-through.
 The grip stays fixed. A false result requests replanning. Recheck joint limits
 and swept contact after solving the arm.
+
+## Grounded strikes
+
+Call StrikeDrive.Sample with normalized gameplay phase, normalized contact,
+two displayed starting ankle positions, two reachable ground stance targets
+(all world metres) and lead lift in metres. Snapshot the endpoints at entry.
+The lead moves first, followed by the rear foot. Hold phase during hit stop.
+Power supplies a model-space shift, pelvic and torso rotations and a
+caller-specified wrist yaw for +X forward rigs. Add the shift and pre-multiply
+rotations before IK. Solve both legs, then solve the arms against live grip
+targets. Re-check reach and preserve displayed offsets when chaining.
+The caller owns placement, recovery steps, collision and the simulation clock.
