@@ -96,3 +96,9 @@ values and ticks in a half-open time window. Velocity uses backward differences,
 pelvis acceleration uses centered differences, and wrist speed subtracts root
 translation only. A missing foot metric means no sustained support was measured
 in the window. Compare equal windows, including the approach to contact.
+
+SwingArc.Offset adds lateral clearance and lift to a swing ankle before IK.
+Normalize phase over the intended pass, supply the outward model-space vector
+and dimensions in metres. Leave the support leg unchanged. Verify reach and
+mesh clearance separately. The envelope has zero velocity and acceleration at
+both ends.

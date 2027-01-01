@@ -73,3 +73,13 @@ Samples from 2.9 to 3.3 s matched the reference, including the approach to
 the second contact. No collision or input latency claim. The optional offline
 metrics helper reports peak ticks for visual review. Next run actual combat
 inputs and capture both blade endpoints independently of scheduled hits.
+
+### PS02 swing pass revision
+
+Review showed an extended arm spread, near crossing and a neutral reset before
+draw. Added a swing-only arc. The private adapter also blends toward a bent-arm
+guard and carries knee flexion into preparation. In 18 paired takes, minimum
+3D distance between sole markers during 1.15–1.5 s increased from 110 to 216 mm
+with the 125 mm outward, 40 mm upward arc. Peak hand separation in the turn
+fell from 1.075 to 0.711 m. Root and step ticks matched. These marker distances
+do not certify boot clearance. Still need the actual input-driven controller.
