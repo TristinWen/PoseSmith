@@ -46,3 +46,5 @@
 !/Runtime/LoadChain.cs.meta
 !/Adapters/workbench.py
 !/Checks/test_workbench.py
+!/Runtime/Balance.cs
+!/Runtime/Balance.cs.meta

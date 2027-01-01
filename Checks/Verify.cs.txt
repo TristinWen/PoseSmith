@@ -48,6 +48,11 @@ for(int tick=rate;tick>=0;tick--)
 var tall = Footprint.Measure(new Bounds(new Vector3(.07f,-.08f,0),new Vector3(.3f,.18f,.12f)));
 if (Mathf.Abs(tall.height-.17f)>.0001f || Mathf.Abs(tall.Setback(boot,Vector3.right)-.04f)>.0001f ||
     tall.Setback(boot,Vector3.left)>.0001f) throw new Exception("Shoe fit");
+var bodyMass=new Balance();
+bodyMass.Add(Vector3.left,1);bodyMass.Add(Vector3.right,1);
+if(bodyMass.Center!=Vector3.zero || bodyMass.Inertia!=2 ||
+    Mathf.Abs(Balance.Outside(bodyMass.Capture(Vector3.right,1,1),Vector3.zero,Vector3.zero,.2f)-.8f)>.0001f)
+    throw new Exception("Support margin");
 var intent = new StrikeIntent { windup=.1f, contact=.32f, release=.58f,
     localTip=.4f*Vector3.forward, target=new Vector3(.8f,.2f,0) };
 var wrist = new Pose(Vector3.zero,Quaternion.Euler(0,90,0));

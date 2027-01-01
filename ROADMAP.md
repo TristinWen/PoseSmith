@@ -276,3 +276,10 @@ Nine Python tests and six private editor scenarios passed. Reports retain
 images locally. No persistent approval, live AssetContinuum connection,
 scene writes or automatic visual grading. New work should validate more
 terrain and movement transitions, then add camera identity checks.
+
+### PS16 | Dynamic balance probe
+Accumulate weighted joint positions with Balance.Add, project Capture using
+horizontal velocity and height, then check Outside against a support capsule.
+A private five-second combat replay measured 0.752/0.791/0.822 m peak excess
+at 30/60/120 Hz. These are estimated masses and ankle references including
+flight. No automatic fall classification or force simulation.
