@@ -60,7 +60,7 @@ Original code MIT. Decay adapts the normalized quintic from [InertializationForU
 
 For each foot call MotionAudit.Frame at strictly increasing times with world wrist and support point positions. Mark support only during a stationary plant. Call Contact once per actual strike with measured tip, target and actual and planned seconds. Passes requires sustained support and the specified positive contact count. Tolerances use metres and seconds. Compare peak wrist speed separately. A pass says nothing about penetration or visual quality.
 
-## Optional SceneReplay review
+## Optional AssetContinuum review
 
-Set PYTHONPATH to Adapters and the SceneReplay tools directory. Run python -B -m unittest discover -s Checks.
-Call reviews.compare(before, after) on two unwrapped SceneReplay character responses containing motionCheck reviews. Use the same actor, camera and lighting. The helper pairs PNG bytes by clip and seconds and reports SHA-256 differences. It cannot verify scene identity, infer quality from hashes, run an animator or approve an edit. Keep all responses local.
+Set PYTHONPATH to Adapters and the [AssetContinuum](https://github.com/TristinOrg/AssetContinuum) tools directory (formerly SceneReplay). Run python -B -m unittest discover -s Checks.
+Call reviews.compare(before, after) on two unwrapped AssetContinuum character responses containing motionCheck reviews. Use the same actor, camera and lighting. The helper pairs PNG bytes by clip and seconds and reports SHA-256 differences. It cannot verify scene identity, infer quality from hashes, run an animator or approve an edit. Keep all responses local.

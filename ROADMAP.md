@@ -1,13 +1,13 @@
 # PoseSmith development plan
 
-One shared scenario drives the work. Run, brake, draw, cut, reverse, sheathe and return to running. Record baseline and candidate in the same scene at 30, 60 and 120 Hz. Keep the public package independent of the optional SceneReplay SDK. Use original synthetic fixtures in Git. Keep private rigs, game scripts, clips, previews, reports and tickets outside this repository.
+One shared scenario drives the work. Run, brake, draw, cut, reverse, sheathe and return to running. Record baseline and candidate in the same scene at 30, 60 and 120 Hz. Keep the public package independent of the optional AssetContinuum SDK. Use original synthetic fixtures in Git. Keep private rigs, game scripts, clips, previews, reports and tickets outside this repository.
 
 ## Delivered foundations
 
 - Transition blends wrist targets before IK. It cannot correct gait by itself.
 - StrikeIntent schedules a bounded tip offset. Three heights on one private rig passed at the exact sampled contact with a virtual tip. This did not exercise moving collisions. Read shoulder pivots from rig bindings. Transform ancestry gave invalid reach on a flat rig.
 - MotionAudit records final foot drift, wrist speed, strike distance and timing. Supply actual contact events, never assign the scheduled timestamp as the observation.
-- Optional Python comparison pairs SceneReplay motion reviews. Hash differences flag review work. They do not grade animation.
+- Optional Python comparison pairs AssetContinuum motion reviews. Hash differences flag review work. They do not grade animation.
 
 ## Next independent tasks
 
@@ -26,7 +26,7 @@ Carry shoulder, pelvis and wrist motion across cancels. Test an early dodge, int
 ### PS05 | Cross-rig constraints
 Repeat on short, tall and heeled rigs with explicit joint bindings. Detect elbow flips, excess extension and weapon penetration. Distinguish intentional contact. Preserve facial animation and independent outfit state.
 
-### PS06 | SceneReplay visual acceptance
+### PS06 | AssetContinuum visual acceptance
 Use its existing character motionCheck and review extraction for compatible clips. Supply a separate runtime capture for procedural IK. Match view, lighting, actor revision and sample times. Reject stale pairs and inspect the worst frames alongside quantitative results.
 
 ### PS07 | Agent edits and rollback

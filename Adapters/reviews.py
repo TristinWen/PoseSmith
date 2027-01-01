@@ -1,11 +1,16 @@
-"""Pair SceneReplay motion PNGs locally. Never return edit tickets or write files."""
+"""Pair AssetContinuum motion PNGs locally. Never return edit tickets or write files."""
 from hashlib import sha256
 from math import isfinite
-from scenereplay_sdk import SceneReplay
+try:
+    from assetcontinuum_sdk import AssetContinuum
+except ModuleNotFoundError as exc:
+    if exc.name != "assetcontinuum_sdk":
+        raise
+    from scenereplay_sdk import SceneReplay as AssetContinuum
 
 
 def frames(response):
-    summary, images = SceneReplay.split_reviews(response)
+    summary, images = AssetContinuum.split_reviews(response)
     checks = summary.get("motionCheck")
     multiple = isinstance(checks, list)
     result = {}
