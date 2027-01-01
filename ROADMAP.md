@@ -327,3 +327,6 @@ Exercised a four-channel local catalog, protected one channel and rolled a previ
 
 ### PS25 | Editor worker
 One process serves requests sequentially. Dirty scene rejected a normal case and allowed an explicitly isolated controller test. Timeout stops the worker, not Unity. No coordination across separate workers.
+
+### PS26 | Agent session
+Discovered seven scenarios and four channels, patched and rolled back in memory, ran a controller scenario in Unity. Editor scenarios use their own configuration. Rig introspection and applying staged values to a host need host bindings.
