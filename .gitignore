@@ -42,3 +42,5 @@
 !/Checks/test_scenarios.py
 !/Runtime/Footprint.cs
 !/Runtime/Footprint.cs.meta
+!/Runtime/LoadChain.cs
+!/Runtime/LoadChain.cs.meta

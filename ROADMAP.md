@@ -238,3 +238,11 @@ plane. Rise anticipates the next riser within a bounded margin. Tested
 a synthetic slope, backward heel projection and step sweeps at three
 rates. Host queries and support selection stay outside the solver.
 Rectangular bounds can overestimate clearance on pointed shoes.
+
+### PS12 | Phase-driven load chain
+
+LoadChain supplies compression, pelvis, ribs and hand waves with adjustable
+lag in radians. Pulse accepts staggered onset and release times around a
+shared authored hit. Unity checks reverse sampling, phase order and contact
+at three rates. The host maps leg and claw phases to its existing chase.
+No physics impulses or automatic attack rewriting.
