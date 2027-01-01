@@ -336,3 +336,6 @@ Measured five seconds per rate in an editor host. Distant optional slots 38/75/1
 
 ### PS28 | derive joint reach from segment lengths
 Unity synthetic two-link reach and invalid-length checks passed. Flexion bounds are per rig. Axial motion needs separate validation.
+
+### PS29 | guide elbows relative to the chest and shoulder
+Unity checked rotated rear reach and mirrored bend guidance. Uses the existing shoulder socket, without translating bones.

@@ -5,3 +5,7 @@ var lengths=new ArmMotion.Limits(.2f,.24f);
 if(!(lengths.Near>.1f && lengths.Far<.44f)) throw new Exception("flex range");
 try { new ArmMotion.Limits(0,1); throw new Exception("zero length"); }
 catch(ArgumentOutOfRangeException){}
+var yaw=Quaternion.Euler(0,72,0);
+var arm=ArmMotion.ShoulderSwing(yaw,yaw*Vector3.left);
+if(Abs(arm.magnitude-1)>.001f || Vector3.Dot(arm,yaw*Vector3.right)<-.58f ||
+   ArmMotion.ShoulderGuide(Quaternion.identity,Vector3.up,-1).z>=0) throw new Exception("shoulder");
