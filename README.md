@@ -129,3 +129,12 @@ caller-specified wrist yaw for +X forward rigs. Add the shift and pre-multiply
 rotations before IK. Solve both legs, then solve the arms against live grip
 targets. Re-check reach and preserve displayed offsets when chaining.
 The caller owns placement, recovery steps, collision and the simulation clock.
+
+## Pursuit and blade ribbons
+
+Choose Pursuit.Lead from displayed ankle positions and facing. At attack entry
+use Pursuit.Plan for a bounded horizontal prediction in world metres, seconds
+and m/s. Snapshot the resulting stance targets until release. Check leg reach
+and handle reversals separately. After final IK use Pursuit.SyncTrail on the
+newest ribbon sample with the exact simulation timestamp. Provide the actual
+tip and grip and a width fraction in [0,1]. Rebuild the ribbon before rendering.

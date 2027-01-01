@@ -127,3 +127,15 @@ caused a pelvis spike at 120 Hz, fixed by carrying the previous offset.
 These are sampled intersections, not continuous volume or sole tests.
 The adapter runs after presentation, so trails may lag corrected wrists.
 Next integrate before effects and check moving targets, recovery and spacing.
+
+### PS03 moving pursuit
+
+A third-phase enemy crossed the arena and approached during windup. The prior
+fixed lead could move the trailing ankle through the leading ankle. Selecting
+the forward foot and bounding predicted travel cut peak ankle speeds from
+11.69/5.05 to 7.63/2.52 m/s in the 0.86–1.16 s window at 60 Hz. Replacing
+the current ribbon sample after wrist correction reduced peak sampled endpoint
+error from 134 mm to below 1 mm. Old trail history stays in world space.
+The private preview rebuilds strike effects after pose correction. Move the
+hook before effects for production. The endpoint test excludes ribbon history,
+partial formation and particle motion.

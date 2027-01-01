@@ -159,4 +159,16 @@ foreach(float contact in new[]{.36f,.43f})
         throw new Exception("Strike phase alignment");
     drives++;
 }
+var planned = Pursuit.Plan(Vector3.zero,Vector3.right*2,Vector3.left*4,.2f,1,.5f,.7f);
+if (Vector3.Distance(planned,Vector3.right*.3f)>.00001f ||
+    Pursuit.Lead(Vector3.zero,Vector3.right,Vector3.right)!=1 ||
+    Pursuit.Plan(Vector3.zero,Vector3.up,Vector3.zero,1,1,1,1)!=Vector3.zero)
+    throw new Exception("Pursuit planning");
+var endpoint=Vector3.zero;
+var ribbon=Vector3.up;
+if (Pursuit.SyncTrail(2,1,Vector3.zero,Vector3.right,.5f,ref endpoint,ref ribbon) ||
+    endpoint!=Vector3.zero || ribbon!=Vector3.up ||
+    !Pursuit.SyncTrail(2,2,Vector3.zero,Vector3.right,.5f,ref endpoint,ref ribbon) ||
+    endpoint!=Vector3.right || ribbon!=Vector3.left*.5f)
+    throw new Exception("Stale trail");
 return drives+" drive checks, "+sweeps+" sweep checks and "+count+" transition checks passed";
