@@ -36,3 +36,5 @@
 !/Runtime/Pursuit.cs.meta
 !/Adapters/audit.py
 !/Checks/test_audit.py
+!/Runtime/Preview.cs
+!/Runtime/Preview.cs.meta

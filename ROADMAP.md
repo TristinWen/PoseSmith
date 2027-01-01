@@ -211,3 +211,12 @@ including repeat drift. Missing channels and invalid values reject a take.
 The host must supply geometry and reference poses. No image scoring.
 
 Synthetic regression covers missing samples and a changed grip and pose.
+
+### PS09 | Editor preview
+
+Read Preview.Weight(key) from the existing animation path. In the Editor
+apply [0,1] weights with Preview.Apply(Preview.Revision, patch). Stale and
+invalid patches are rejected before mutation. Reset discards all overrides.
+Entering play clears overrides. Players return the authored weight.
+Unity verification covers reset, invalid patches and stale revisions.
+The host exposes running balance and pursuit weight. No recipe writes.
