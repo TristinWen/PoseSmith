@@ -62,3 +62,5 @@
 !/Runtime/WeaponLoad.cs.meta
 !/Runtime/MotionStyle.cs
 !/Runtime/MotionStyle.cs.meta
+!/Adapters/revision.py
+!/Checks/test_revision.py

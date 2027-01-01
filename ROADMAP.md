@@ -321,3 +321,6 @@ Moving grip replay with assumed 1.5 kg, 40% balance and 200 ms stop yielded 25.1
 
 ### PS23 | Style
 Previewed a shoulder layer on a walking rig at three rates. Rotation stayed within 0.8–4 degrees and was restored before baseline checks. Visual selection pending.
+
+### PS24 | Channel revisions
+Exercised a four-channel local catalog, protected one channel and rolled a preview back from 0.8 to 1.0. Acceptance advances only the session baseline.
