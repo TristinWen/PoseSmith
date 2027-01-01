@@ -16,3 +16,6 @@
 !/Runtime/StrikeIntent.cs.meta
 !/Runtime/MotionAudit.cs
 !/Runtime/MotionAudit.cs.meta
+!/Adapters/
+!/Adapters/reviews.py
+!/Checks/test_reviews.py
