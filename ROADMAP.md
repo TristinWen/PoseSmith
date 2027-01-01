@@ -348,3 +348,6 @@ Unity checked hip participation and counterarm length. Host supplies the support
 
 ### PS32 | check forearm clearance against body and weapon capsules
 Unity verified crossing capsules and point clearance. Contact regions must be excluded by the caller. Discrete samples cannot rule out tunnelling.
+
+### PS33 | flag rear reach and wrong way elbow bends per sample
+Unity distinguished mirrored forward and rear wrists with identical lengths. Behind is a free guard policy, intentionally not used on a weapon wind-up.

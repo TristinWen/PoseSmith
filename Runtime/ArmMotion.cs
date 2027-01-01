@@ -107,5 +107,27 @@ namespace PoseSmith
                 return (w+u*s-v*t).magnitude-Radius-other.Radius;
             }
         }
+
+        [System.Flags]
+        public enum Fault { None=0, Length=1, Flex=2, Behind=4, Reversed=8, Body=16, Weapon=32 }
+
+        public static Fault Inspect(Limits rig,Chain arm,Quaternion chest,int side,Capsule body,Capsule blade)
+        {
+            var a=arm.Joint-arm.Root;
+            var b=arm.Tip-arm.Joint;
+            var reach=a+b;
+            Fault result=Fault.None;
+            if(!(Abs(a.magnitude-rig.Upper)<.0001f && Abs(b.magnitude-rig.Lower)<.0001f))
+                return Fault.Length;
+            if(reach.magnitude<rig.Near-.0001f || reach.magnitude>rig.Far+.0001f) result|=Fault.Flex;
+            if(Vector3.Angle(a,ShoulderSwing(chest,a))>1 ||
+                Vector3.Dot(chest*Vector3.right,reach)<-.15f*rig.Upper) result|=Fault.Behind;
+            if(Vector3.Dot(Vector3.ProjectOnPlane(a,reach),ShoulderGuide(chest,reach,side))<-.001f)
+                result|=Fault.Reversed;
+            var cuff=new Capsule(arm.Joint,arm.Tip,.17f*rig.Upper);
+            if(cuff.Gap(body)<0) result|=Fault.Body;
+            if(cuff.Gap(blade)<0) result|=Fault.Weapon;
+            return result;
+        }
     }
 }

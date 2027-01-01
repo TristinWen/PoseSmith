@@ -21,3 +21,7 @@ var trunk=new ArmMotion.Capsule(Vector3.down,Vector3.up,.1f);
 var edge=new ArmMotion.Capsule(Vector3.left,Vector3.right,.02f);
 if(Abs(trunk.Gap(edge)+.12f)>.0001f ||
    Abs(edge.Gap(new ArmMotion.Capsule(Vector3.up,Vector3.up,0))- .98f)>.0001f) throw new Exception("capsules");
+var far=new ArmMotion.Capsule(Vector3.one,Vector3.one,0);
+var rear=new ArmMotion.Chain(Vector3.zero,fk.Joint,new Vector3(-.24f,-.2f,0));
+if((ArmMotion.Inspect(lengths,rear,Quaternion.identity,1,far,far)&ArmMotion.Fault.Behind)==0 ||
+   ArmMotion.Inspect(lengths,fk,Quaternion.identity,1,far,far)!=0) throw new Exception("rear guard");
