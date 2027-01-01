@@ -360,3 +360,6 @@ Unity checked four optical axes. Review renders front, side, rear and oblique vi
 
 ### PS36 | validate sword arm reach and wrist alignment
 Check calibrated palm, elbow pole, flex and segment lengths. Axial roll needs a separate orientation check. Verified by the cumulative StrikePlan check against Unity 6.7 math on Mono.
+
+### PS37 | classify the cutting direction through impact
+Compare blade displacement around contact with a signed template. Use actor space without root translation. Verified by the cumulative StrikePlan check against Unity 6.7 math on Mono.

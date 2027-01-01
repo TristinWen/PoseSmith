@@ -14,6 +14,9 @@ class StrikeTests
         var arm=new ArmMotion.Chain(Vector3.zero,-y,x-y);
         bool Pass(Vector3 palm,Vector3 pole)=>StrikePlan.Anatomical(rig,arm,palm,pole,120,40);
         Check(Pass(x,-y) && !Pass(-x,-y) && !Pass(x,y));
+        var across=StrikePlan.Cut.Across;
+        Check(StrikePlan.Aligned(across,1,x,x+z) && !StrikePlan.Aligned(across,1,x,x-y));
+        Check(StrikePlan.Aligned(StrikePlan.Cut.Rising,-1,x,x+y-z));
         Console.WriteLine("Passed");
     }
 }

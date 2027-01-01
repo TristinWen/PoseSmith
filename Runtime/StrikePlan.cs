@@ -20,5 +20,27 @@ namespace PoseSmith
                 Vector3.Dot(Vector3.ProjectOnPlane(upper,reach),pole)>0 &&
                 Vector3.Angle(upper,lower)<=maxBend;
         }
+
+        public enum Cut { Across, Rising, Falling, Thrust }
+
+        // X forward. Side gives the signed travel across the victim, not handedness.
+        public static Vector3 Direction(Cut cut,int side)
+        {
+            if(Abs(side)!=1) throw new ArgumentOutOfRangeException(nameof(side));
+            var lateral=side*Vector3.forward;
+            return cut switch {
+                Cut.Across => lateral,
+                Cut.Rising => (lateral+Vector3.up).normalized,
+                Cut.Falling => (lateral-Vector3.up).normalized,
+                Cut.Thrust => Vector3.right,
+                _ => throw new ArgumentOutOfRangeException(nameof(cut))
+            };
+        }
+
+        public static bool Aligned(Cut cut,int side,Vector3 before,Vector3 after,float tolerance=30)
+        {
+            var travel=after-before;
+            return travel.sqrMagnitude>1e-8f && Vector3.Angle(travel,Direction(cut,side))<=tolerance;
+        }
     }
 }
