@@ -111,3 +111,9 @@ time from the two simulation times only on SweepResult.Hit. This is a sampled
 overlap witness, not exact first contact. Miss rules out overlap for linear
 endpoint travel. Uncertain requires finer sampling and must not award damage.
 The query uses up to 64 subintervals. Subdivide curved paths at the source.
+
+At the scheduled contact, call BladeFrame.TryAim with a rotation limit in degrees.
+On success, pre-multiply wrist orientation by the returned world rotation, easing
+from identity to full correction at contact and back during follow-through.
+The grip stays fixed. A false result requests replanning. Recheck joint limits
+and swept contact after solving the arm.

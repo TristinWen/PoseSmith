@@ -127,4 +127,12 @@ var pointEnd = new BladeFrame { center=Vector3.left };
 if(pointStart.Sweep(pointEnd,.0001f,out var unknown)!=SweepResult.Uncertain ||
    !float.IsNaN(unknown) || pointStart.Sweep(pointStart,2,out var overlap)!=SweepResult.Hit ||
    overlap!=0) throw new Exception("Ambiguous or initial contact");
+var aim=new BladeFrame { tip=Vector3.right, center=new Vector3(.5f,.25f,0) };
+if (!aim.TryAim(30,out var correction) ||
+    Vector3.Distance(correction*aim.tip*aim.center.magnitude,aim.center)>.00001f ||
+    aim.TryAim(20,out _) || aim.TryAim(float.NaN,out _))
+    throw new Exception("Aim cone");
+aim.center=Vector3.right*1.01f;
+if (aim.TryAim(45,out var fallback) || fallback!=Quaternion.identity)
+    throw new Exception("Blade stretched");
 return sweeps+" sweep checks and "+count+" transition checks passed";

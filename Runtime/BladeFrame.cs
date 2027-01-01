@@ -9,6 +9,20 @@ namespace PoseSmith
     {
         public Vector3 grip, tip, center;
 
+        // Plan once at authored contact using the predicted center at that time.
+        public bool TryAim(float maxDegrees, out Quaternion correction)
+        {
+            correction = Quaternion.identity;
+            Vector3 blade = tip-grip, to = center-grip;
+            if (!float.IsFinite(maxDegrees) || maxDegrees < 0 || maxDegrees >= 180 ||
+                !float.IsFinite(blade.sqrMagnitude + to.sqrMagnitude) ||
+                to.sqrMagnitude < 1e-8f || to.sqrMagnitude > blade.sqrMagnitude)
+                return false;
+            if (Vector3.Angle(blade,to) > maxDegrees) return false;
+            correction = Quaternion.FromToRotation(blade.normalized,to.normalized);
+            return true;
+        }
+
         static float Distance(Vector3 a, Vector3 b)
         {
             Vector3 edge = b-a;

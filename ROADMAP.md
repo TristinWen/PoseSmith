@@ -94,3 +94,12 @@ Only 4 of 18 strike-target combinations overlapped at each rate. Classifications
 agreed and witness times differed by under 2 ms. This exposes poor aim, especially
 on the reverse cut. No engine damage events observed. Next bound contact aiming
 and reject unreachable targets without altering the hit schedule.
+
+### PS03 bounded contact orientation
+
+On the same recorded traces, interpolating the virtual blade at scheduled
+contact and easing a rotation over 190 ms on either side with a 35 degree cap
+gave 8/18 overlaps at all three rates. The remaining ten plans were rejected
+by length or angle. This offline experiment rotates the blade only. Some first
+overlaps precede the schedule by about 16 ms, exceeding one 120 Hz tick.
+Next solve the wrist with arm limits, check timing and plan a step for misses.
