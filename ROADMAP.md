@@ -363,3 +363,6 @@ Check calibrated palm, elbow pole, flex and segment lengths. Axial roll needs a 
 
 ### PS37 | classify the cutting direction through impact
 Compare blade displacement around contact with a signed template. Use actor space without root translation. Verified by the cumulative StrikePlan check against Unity 6.7 math on Mono.
+
+### PS38 | plan a reachable backswing from the intended cut
+Solve a shoulder-relative rear target. Preserve the input on overreach. Check body clearance separately. Verified by the cumulative StrikePlan check against Unity 6.7 math on Mono.

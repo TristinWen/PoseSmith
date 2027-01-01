@@ -42,5 +42,16 @@ namespace PoseSmith
             var travel=after-before;
             return travel.sqrMagnitude>1e-8f && Vector3.Angle(travel,Direction(cut,side))<=tolerance;
         }
+
+        public static bool Wind(ArmMotion.Limits rig,ArmMotion.Chain ready,Vector3 pole,
+            Cut cut,int side,float depth,float width,out ArmMotion.Chain loaded)
+        {
+            loaded=ready;
+            if(!(depth>0 && width>=0 && float.IsFinite(depth+width))) return false;
+            var offset=-Vector3.right*depth-Direction(cut,side)*width;
+            if(!ArmMotion.Solve(rig,ready,ready.Root+offset,pole,1,out var result)) return false;
+            loaded=result;
+            return true;
+        }
     }
 }
