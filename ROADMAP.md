@@ -339,3 +339,6 @@ Unity synthetic two-link reach and invalid-length checks passed. Flexion bounds 
 
 ### PS29 | guide elbows relative to the chest and shoulder
 Unity checked rotated rear reach and mirrored bend guidance. Uses the existing shoulder socket, without translating bones.
+
+### PS30 | blend forward poses with bounded two link targets
+Unity checked FK endpoint recovery and rejection of overreach with a bounded fallback. Pole chooses the bend plane.

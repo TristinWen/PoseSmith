@@ -39,5 +39,29 @@ namespace PoseSmith
             if(plane.sqrMagnitude<1e-6f) plane=Vector3.down;
             return chest*(plane.normalized*Cos(angle)-Vector3.right*Sin(angle))*direction.magnitude;
         }
+
+        public readonly struct Chain
+        {
+            public readonly Vector3 Root, Joint, Tip;
+            public Chain(Vector3 root,Vector3 joint,Vector3 tip)
+            { Root=root; Joint=joint; Tip=tip; }
+        }
+
+        public static bool Solve(Limits rig,Chain fk,Vector3 target,Vector3 pole,float weight,out Chain pose)
+        {
+            pose=fk;
+            var ray=Vector3.Lerp(fk.Tip,target,weight)-fk.Root;
+            float d=ray.magnitude;
+            if(!(d>1e-5f && float.IsFinite(d) && rig.Near>0)) return false;
+            var axis=ray/d;
+            var bend=Vector3.ProjectOnPlane(pole,axis);
+            if(bend.sqrMagnitude<1e-7f) bend=Vector3.ProjectOnPlane(fk.Joint-fk.Root,axis);
+            if(!(bend.sqrMagnitude>1e-7f && float.IsFinite(bend.sqrMagnitude))) return false;
+            float span=Clamp(d,rig.Near,rig.Far);
+            float x=(rig.Upper*rig.Upper-rig.Lower*rig.Lower+span*span)/(2*span);
+            float radius=Sqrt(Max(0,rig.Upper*rig.Upper-x*x));
+            pose=new Chain(fk.Root,fk.Root+axis*x+bend.normalized*radius,fk.Root+axis*span);
+            return Abs(span-d)<1e-5f;
+        }
     }
 }

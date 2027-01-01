@@ -9,3 +9,8 @@ var yaw=Quaternion.Euler(0,72,0);
 var arm=ArmMotion.ShoulderSwing(yaw,yaw*Vector3.left);
 if(Abs(arm.magnitude-1)>.001f || Vector3.Dot(arm,yaw*Vector3.right)<-.58f ||
    ArmMotion.ShoulderGuide(Quaternion.identity,Vector3.up,-1).z>=0) throw new Exception("shoulder");
+var fk=new ArmMotion.Chain(Vector3.zero,Vector3.down*.2f,new Vector3(.24f,-.2f,0));
+if(ArmMotion.Solve(lengths,fk,Vector3.right,Vector3.down,1,out var bounded) ||
+    Abs(Vector3.Distance(bounded.Joint,bounded.Tip)-.24f)>.0001f) throw new Exception("unreachable");
+if(!ArmMotion.Solve(lengths,fk,fk.Tip,Vector3.down,0,out var same) ||
+    Vector3.Distance(same.Joint,fk.Joint)>.0001f) throw new Exception("FK");
