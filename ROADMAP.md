@@ -298,3 +298,10 @@ inclusive frame windows. Five real paired takes flagged a stop in frames
 30–34 of the creature walk. A visual check showed a fast upright recovery.
 The score measures pixel change, not naturalness or broken contacts. Use
 fixed framing and inspect flagged windows before accepting edits.
+
+### PS19 | Creature support
+Lift uses per-limb phase offsets, stance fractions and swing heights.
+Release holds residual load through a stop and respects zero dt. Synthetic
+four-limb test maintains two contacts. Private biped test reduced peak
+lateral body speed during a stop from 2.58 to 0.72 m/s at 60 Hz. Paired
+replays at three rates preserved game state. No automatic skeleton inference.

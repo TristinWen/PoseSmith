@@ -52,3 +52,5 @@
 !/Runtime/MotionIntent.cs.meta
 !/Adapters/visual.py
 !/Checks/test_visual.py
+!/Runtime/CreatureGait.cs
+!/Runtime/CreatureGait.cs.meta
