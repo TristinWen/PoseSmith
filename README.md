@@ -221,3 +221,25 @@ limits. motion.compare takes before and after responses and requires the review 
 Run one worker per project. A manifest case needs script and expect. Mark isolated
 true only for scripts reviewed to leave open scenes untouched. A CLI timeout
 may leave Unity working. Check the editor before starting another worker.
+
+## Arm review on master (PS28–PS35)
+
+Use the master revision for ArmMotion. The v0.2.0 tag predates it. Supply measured segment lengths in metres. Use one shared coordinate frame with +X forward, +Y up and side ±Z. Start each frame from a fresh pose.
+
+1. Compute PelvicFollow and Counter from the current support and chest rotations. ShoulderSwing constrains rear reach relative to the chest. No extra scapula bone is created.
+2. Call Solve with an authored wrist and an elbow pole. On false, the returned chain may be clamped or unchanged. Reject it if contact is mandatory. Preserve a seated hand by rotating the elbow around the shoulder-to-grip axis.
+3. Inspect is for a free guard. Pass capsules for the trunk and exposed edge, excluding the grip. Repair searches five pole/target offsets and restores the input if none passes. Check continuity separately at transitions.
+4. In an isolated editor preview, set up a camera with a render target. Call Review once for each frozen sample and read the target in the callback. Keep projection and time identical in comparisons. Reject blocked views and inspect normal and slow playback. This does not classify visual quality.
+
+Run the arm checks from an editor-connected project with the repository path in $repo.
+
+```powershell
+$src=Get-Content "$repo/Runtime/ArmMotion.cs" -Raw
+$test=Join-Path $env:TEMP ("arms-"+[guid]::NewGuid()+".cs")
+try {
+    Copy-Item "$repo/Checks/ArmMotion.cs.txt" $test
+    Add-Content $test 'return "Arm checks passed" + string.Empty;'
+    Add-Content $test $src.Substring($src.IndexOf('{')+1,$src.LastIndexOf('}')-$src.IndexOf('{')-1)
+    unity command script eval --file $test
+} finally { Remove-Item -LiteralPath $test }
+```
