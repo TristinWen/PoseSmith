@@ -73,3 +73,8 @@
 !/Runtime/ArmMotion.cs
 !/Runtime/ArmMotion.cs.meta
 !/Checks/ArmMotion.cs.txt
+
+!/Runtime/StrikePlan.cs
+!/Runtime/StrikePlan.cs.meta
+!/Checks/StrikePlan.cs.txt
+!/Checks/strike.ps1

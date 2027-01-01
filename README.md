@@ -243,3 +243,15 @@ try {
     unity command script eval --file $test
 } finally { Remove-Item -LiteralPath $test }
 ```
+
+## Plan and review a strike (PS36–45, master)
+
+Keep the hit time and guard immutable. Use metres, seconds and actor axes X forward, Y up.
+Choose a signed Cut direction, then use Wind to propose a reachable wrist relative to the shoulder.
+Drive returns base, torso and hand phases. Evaluate existing curves at those times, or sample Sweep between load and release.
+For each candidate from Choose, simulate on a fresh actor. Reject unreachable grips, anatomy faults, collisions, support loss and inadequate recovery time with a negative score.
+Use BrakeTime with WeaponLoad.Sample for a torque budget. Score survivors against the approved clip. Keep the original if none pass.
+
+Run Audit on each uniformly sampled attack at 30, 60 and 120 Hz. Supply the real contact index, a per-frame constraint callback and blade tips relative to the actor. Separate hit stops from travel. Review renders four angles per sample with a dedicated camera. The caller owns the scene, focus, action list and acceptance decision.
+
+On Windows run `./Checks/strike.ps1 -EditorData '<Unity installation>/Editor/Data'` with Unity 6.7. This tests the math and capture order without opening a scene.
