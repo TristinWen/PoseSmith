@@ -64,3 +64,15 @@ For each foot call MotionAudit.Frame at strictly increasing times with world wri
 
 Set PYTHONPATH to Adapters and the [AssetContinuum](https://github.com/TristinOrg/AssetContinuum) tools directory (formerly SceneReplay). Run python -B -m unittest discover -s Checks.
 Call reviews.compare(before, after) on two unwrapped AssetContinuum character responses containing motionCheck reviews. Use the same actor, camera and lighting. The helper pairs PNG bytes by clip and seconds and reports SHA-256 differences. It cannot verify scene identity, infer quality from hashes, run an animator or approve an edit. Keep all responses local.
+
+## Fixed-tick replay
+
+With Adapters on PYTHONPATH, call sequence.compare(sequence.read(a), sequence.read(b), fps)
+on two open headerless CSV streams. Use edited=True only for intentional pose changes.
+Rows contain zero-based tick, elapsed gameplay seconds, phase index (see sequence.PHASES),
+footstep (True/False), stationary support bits (1 first foot, 2 second), then world XYZ
+triples in metres for root, pelvis, wrist and both soles. Append any fixed-width numeric
+channels. The result contains footstep ticks and half-open support intervals. Capture
+every simulation tick from zero, including pauses only when simulation time advances.
+Check the expected duration and required events separately for each scenario.
+Checks/test_sequence.py provides an analytic point rig for testing the recorder contract.

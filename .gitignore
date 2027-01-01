@@ -20,3 +20,5 @@
 !/Adapters/reviews.py
 !/Checks/test_reviews.py
 !/ROADMAP.md
+!/Adapters/sequence.py
+!/Checks/test_sequence.py

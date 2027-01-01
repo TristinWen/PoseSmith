@@ -35,3 +35,15 @@ Expose a bounded intent patch with units and locked channels. Preview changes, r
 ## Completion
 
 Each task needs a failing example, a targeted test, a documented limit and a scoped Conventional Commit. Run the full sequence in isolation before enabling a runtime change. Publish only generic code, synthetic tests and anonymized measurements.
+
+### PS01 replay evidence
+
+The offline comparator caught a skipped cut at tick 90 (30 Hz), changed events,
+truncation and a changed pose. An isolated Unity preview replayed a five-second
+seven-phase scenario twice for each combination of 30/60/120 Hz, three approach
+speeds and both turn directions. All 18 pairs matched exactly. The trace includes
+the pivot support window and actual gait events. At 60 Hz and 3.5 m/s one reversal
+showed 205 m/s² peak pelvis acceleration and a wrist jump at the second cut.
+This uses a scripted clock, real rig and path samples with a virtual blade.
+Draw and return are weighted reaches. Full gameplay, all stance intervals and
+weapon attachment remain open. Next measure the pivot and smooth the handoff.
