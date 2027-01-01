@@ -283,3 +283,10 @@ horizontal velocity and height, then check Outside against a support capsule.
 A private five-second combat replay measured 0.752/0.791/0.822 m peak excess
 at 30/60/120 Hz. These are estimated masses and ankle references including
 flight. No automatic fall classification or force simulation.
+
+### PS17 | End-effector intent
+MotionIntent.Sample generates anticipation, contact, overshoot and recovery
+from seconds and local offsets. Cubic paths share velocity at impact.
+Replayed two real blade contacts at three rates with the observed tips
+as target constraints. This tests timing and interpolation, not independent
+target acquisition, reach or a full-body controller.

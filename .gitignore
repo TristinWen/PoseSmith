@@ -48,3 +48,5 @@
 !/Checks/test_workbench.py
 !/Runtime/Balance.cs
 !/Runtime/Balance.cs.meta
+!/Runtime/MotionIntent.cs
+!/Runtime/MotionIntent.cs.meta
