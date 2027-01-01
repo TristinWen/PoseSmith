@@ -381,3 +381,6 @@ Use shared contact velocity with explicit rest on a reversal. Recheck the swept 
 
 ### PS43 | rank alternate loads without mutating approved keys
 Search nine signed offsets in author space. Host vetoes collisions and timing failures. The solver never writes assets. Verified by the cumulative StrikePlan check against Unity 6.7 math on Mono.
+
+### PS44 | review synchronized continuous samples from four angles
+Check sample and view order. The host owns scene reset and render target. Camera rendering needs Unity and visual inspection. Verified by the cumulative StrikePlan check against Unity 6.7 math on Mono.

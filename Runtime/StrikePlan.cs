@@ -118,5 +118,33 @@ namespace PoseSmith
             }
             return float.IsFinite(best);
         }
+
+        public static void Sequence(int frames,int hz,Action<int,float> sample,Action<int,int> render)
+        {
+            if(frames<1 || hz<1) throw new ArgumentOutOfRangeException();
+            for(int i=0;i<frames;i++){
+                sample(i,(float)i/hz);
+                for(int view=0;view<4;view++) render(i,view);
+            }
+        }
+
+        public static void Review(Camera camera,int frames,int hz,Func<float,Pose> sample,float radius,
+            Action<int,int> capture)
+        {
+            var saved=new Pose(camera.transform.position,camera.transform.rotation);
+            var active=RenderTexture.active;
+            Pose actor=default;
+            try {
+                Sequence(frames,hz,(_,t)=>actor=sample(t),(frame,view)=>{
+                    var pose=ArmMotion.View(actor.position,actor.rotation,radius,view);
+                    camera.transform.SetPositionAndRotation(pose.position,pose.rotation);
+                    camera.Render();
+                    capture(frame,view);
+                });
+            } finally {
+                camera.transform.SetPositionAndRotation(saved.position,saved.rotation);
+                RenderTexture.active=active;
+            }
+        }
     }
 }

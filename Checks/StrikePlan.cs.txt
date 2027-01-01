@@ -36,6 +36,10 @@ class StrikeTests
         Check(StrikePlan.Choose(x,-x,z,.1f,p=>(p-z).sqrMagnitude,out var selected) && selected==.9f*x+.1f*z);
         Check(!StrikePlan.Choose(x,-x,z,.1f,p=>float.NaN,out selected) && selected==x);
         Check(StrikePlan.Choose(x,-x,z,.1f,p=>1,out selected) && selected==x);
+        int samples=0,views=0;
+        StrikePlan.Sequence(31,30,(i,t)=>{Check(samples++==i && Math.Abs(t-i/30f)<1e-6f);},
+            (i,v)=>Check(samples==i+1 && views++==4*i+v));
+        Check(views==124);
         Console.WriteLine("Passed");
     }
 }
