@@ -83,3 +83,14 @@ guard and carries knee flexion into preparation. In 18 paired takes, minimum
 with the 125 mm outward, 40 mm upward arc. Peak hand separation in the turn
 fell from 1.075 to 0.711 m. Root and step ticks matched. These marker distances
 do not certify boot clearance. Still need the actual input-driven controller.
+
+### PS03 first interval check
+
+Corrected a segment projection sign after the middle-blade crossing test failed.
+54 moving sphere cases cover both directions, three heights, three ranges and
+three rates. Replayed unretargeted virtual blade traces against 105 mm spheres
+at heights 1/1.2/1.4 m and ranges 0.7/1/1.3 m, moving laterally at 0.35 m/s.
+Only 4 of 18 strike-target combinations overlapped at each rate. Classifications
+agreed and witness times differed by under 2 ms. This exposes poor aim, especially
+on the reverse cut. No engine damage events observed. Next bound contact aiming
+and reject unreachable targets without altering the hit schedule.

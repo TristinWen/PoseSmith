@@ -98,4 +98,33 @@ foreach(int fps in new[]{30,60,120})
             throw new Exception("Swing envelope");
     }
 }
-return count+" transition checks passed";
+int sweeps = 0;
+foreach(int hz in new[]{30,60,120})
+foreach(float height in new[]{.7f,1.1f,1.6f})
+foreach(float range in new[]{.2f,.5f,.9f})
+foreach(int direction in new[]{-1,1})
+{
+    BladeFrame At(float time) => new BladeFrame {
+        grip=new Vector3(0,height,direction*12*time),
+        tip=new Vector3(1,height,direction*12*time),
+        center=new Vector3(range,height,-direction*2*time)
+    };
+    float dt=1f/hz;
+    var start=At(-.5f*dt);
+    var end=At(.5f*dt);
+    const float radius=.02f;
+    if(start.Sweep(end,radius,out var fraction)!=SweepResult.Hit ||
+       Mathf.Abs(14*(fraction-.5f)*dt)>radius+.00001f)
+        throw new Exception($"Missed crossing {hz} {range} {fraction} {start.center} {end.center} {start.grip} {end.grip}");
+    end.center.y+=.1f;
+    start.center.y+=.1f;
+    if(start.Sweep(end,radius,out _)!=SweepResult.Miss)
+        throw new Exception("False contact");
+    sweeps++;
+}
+var pointStart = new BladeFrame { center=Vector3.right*1.01f };
+var pointEnd = new BladeFrame { center=Vector3.left };
+if(pointStart.Sweep(pointEnd,.0001f,out var unknown)!=SweepResult.Uncertain ||
+   !float.IsNaN(unknown) || pointStart.Sweep(pointStart,2,out var overlap)!=SweepResult.Hit ||
+   overlap!=0) throw new Exception("Ambiguous or initial contact");
+return sweeps+" sweep checks and "+count+" transition checks passed";

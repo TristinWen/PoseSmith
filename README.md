@@ -102,3 +102,12 @@ Normalize phase over the intended pass, supply the outward model-space vector
 and dimensions in metres. Leave the support leg unchanged. Verify reach and
 mesh clearance separately. The envelope has zero velocity and acceleration at
 both ends.
+
+## Blade contact
+
+Call previous.Sweep(next, combinedRadius, out fraction) on BladeFrame values
+containing world grip, tip and moving sphere center. Interpolate the observation
+time from the two simulation times only on SweepResult.Hit. This is a sampled
+overlap witness, not exact first contact. Miss rules out overlap for linear
+endpoint travel. Uncertain requires finer sampling and must not award damage.
+The query uses up to 64 subintervals. Subdivide curved paths at the source.
