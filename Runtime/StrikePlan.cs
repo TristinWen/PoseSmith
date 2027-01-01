@@ -53,5 +53,17 @@ namespace PoseSmith
             loaded=result;
             return true;
         }
+
+        // Remap normalized time between full load and contact only. Derivative is one at both ends.
+        public static float Lead(float phase,float load,float contact,float strength)
+        {
+            if(!(load>=0 && load<contact && contact<=1 && strength>=0 && strength<=1 &&
+                 float.IsFinite(phase))) throw new ArgumentOutOfRangeException();
+            float t=InverseLerp(load,contact,phase);
+            return phase+(contact-load)*strength*2*t*t*(1-t)*(1-t);
+        }
+
+        public static Vector3 Drive(float phase,float load,float contact,float strength)
+            => new Vector3(Lead(phase,load,contact,strength),Lead(phase,load,contact,strength*.55f),phase);
     }
 }

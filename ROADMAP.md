@@ -366,3 +366,6 @@ Compare blade displacement around contact with a signed template. Use actor spac
 
 ### PS38 | plan a reachable backswing from the intended cut
 Solve a shoulder-relative rear target. Preserve the input on overreach. Check body clearance separately. Verified by the cumulative StrikePlan check against Unity 6.7 math on Mono.
+
+### PS39 | stagger leg torso and hand drive without shifting contact
+Three time channels advance the base and torso before the hand. The host supplies the original curves. Verified by the cumulative StrikePlan check against Unity 6.7 math on Mono.

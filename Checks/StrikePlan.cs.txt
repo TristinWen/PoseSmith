@@ -19,6 +19,9 @@ class StrikeTests
         Check(StrikePlan.Aligned(StrikePlan.Cut.Rising,-1,x,x+y-z));
         Check(StrikePlan.Wind(rig,arm,-y,across,1,.5f,1,out var wind) && wind.Tip.x<0 && wind.Tip.z<0);
         Check(!StrikePlan.Wind(rig,arm,-y,across,1,3,1,out wind) && wind.Tip==arm.Tip);
+        var drive=StrikePlan.Drive(.35f,.2f,.5f,1);
+        Check(drive.x>drive.y && drive.y>drive.z && StrikePlan.Drive(.5f,.2f,.5f,1).x==.5f);
+        for(int i=1;i<=100;i++) Check(StrikePlan.Lead(i*.01f,.2f,.5f,1)>StrikePlan.Lead((i-1)*.01f,.2f,.5f,1));
         Console.WriteLine("Passed");
     }
 }
